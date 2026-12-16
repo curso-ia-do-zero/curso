@@ -4,7 +4,7 @@ Arquivos de dados usados nas aulas. Nos notebooks, eles são lidos direto deste 
 
 ```python
 import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/curso-ia-do-zero/curso/main/dados/exames.csv")
+df = pd.read_csv("https://raw.githubusercontent.com/curso-ia-do-zero/curso/main/exames.csv")
 ```
 
 | Arquivo | Conteúdo | Origem | Licença |
