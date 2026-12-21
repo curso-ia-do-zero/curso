@@ -256,7 +256,8 @@ async function copiar(texto, btn, rotulo) {
   setTimeout(() => btn.textContent = rotulo, 3000);
   return ok;
 }
-const colabLink = () => `<a class="colabbtn" href="${COLAB}" target="_blank" rel="noopener">Abrir o Colaboratory ↗</a>`;
+// Abre o notebook pronto da aula no Colaboratory (nunca um notebook em branco)
+const colabLink = () => /^m\d\d-a\d+$/.test(NSKEY) ? `<a class="colabbtn" href="${NB_URL}${NSKEY}.ipynb" target="_blank" rel="noopener" title="Abre o notebook desta aula, com todo o código, no Google Colaboratory">Abrir no Colaboratory ↗</a>` : "";
 const TQ = "'".repeat(3);
 function pyStr(code) {
   const c = code.replace(/\s+$/, "") + "\n";
@@ -986,7 +987,7 @@ async function modulePage(modId) {
     <div class="modhead"><span class="em" aria-hidden="true">${fx(m.num)[0]}</span><h1>${esc(m.title)}</h1></div><p class="lead" style="font-size:18px;color:var(--muted)">${esc(m.summary)}</p>
     <div class="stats"><div><b>${m.lessons.length}</b><span>aulas</span></div><div><b>${m.exercises.length}</b><span>exercícios</span></div><div><b>${esc(m.hours)}</b><span>tempo estimado</span></div><div><b>${esc(m.revised || "")}</b><span>revisado em</span></div><div><b>${s.pct}%</b><span>concluído</span></div></div>
     <a href="#${next ? next.id : m.id + "-ex"}"><button class="pri">${!next ? "Ir para os exercícios →" : next === m.lessons[0] ? "Começar a aula 1 →" : "Continuar: aula " + (m.lessons.indexOf(next) + 1) + " →"}</button></a>
-    <div class="howto"><b>Como funciona:</b> leia as aulas em ordem. Deixe o <a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">Google Colaboratory</a> aberto em outra aba: em cada caixa de código, clique em <b>Copiar código</b>, cole numa célula do Colaboratory e rode com Shift + Enter. <b>Ver a saída esperada</b> mostra o que deve aparecer. No fim de cada aula, clique em <b>Concluir aula e continuar</b>. Depois das aulas, resolva os exercícios.</div>
+    <div class="howto"><b>Como funciona:</b> leia as aulas em ordem. ${PY_LOCAL ? "Em cada caixa de código, clique em <b>▶ Rodar aqui</b>. Se preferir o Google Colaboratory, clique em <b>Abrir no Colaboratory</b>: abre o notebook da aula com todo o código pronto." : "Para rodar o código, clique em <b>Abrir no Colaboratory</b>: abre o notebook da aula com todo o código pronto, e você roda cada célula com Shift + Enter."} <b>Ver a saída esperada</b> mostra o que deve aparecer. No fim de cada aula, clique em <b>Concluir aula e continuar</b>. Depois das aulas, resolva os exercícios.</div>
     <h2>Aulas</h2><ol class="lessons">${m.lessons.map((l, i) => `<li><a href="#${l.id}" class="${(P.get("L:" + l.id) || {}).ok ? "dn" : ""}"><span class="num">${(P.get("L:" + l.id) || {}).ok ? "✓" : i + 1}</span><span class="t">${esc(l.title)}</span><span class="min">${l.min || 10} min</span></a></li>`).join("")}
     ${m.exercises.length ? `<li><a href="#${m.id}-ex"><span class="num">🏋️</span><span class="t">Exercícios<small>${nEx} de ${m.exercises.length} resolvidos</small></span></a></li>` : ""}</ol>
     ${(MODREFS[m.num] || []).length ? `<section class="refs"><h2>🎬 Para ir além</h2><p class="status">Materiais gratuitos de outras escolas sobre o mesmo assunto. Opcionais: o curso já ensina tudo o que você precisa.</p>${MODREFS[m.num].map(([t, u, d]) => `<a class="ref" href="${u}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><small>${esc(d)}</small></a>`).join("")}</section>` : ""}`;
@@ -1069,16 +1070,16 @@ function exCard(list, m, ex) {
     ed.insertAdjacentHTML("beforeend", `<div class="head"><span class="lbl">1 · ESCREVA SUA SOLUÇÃO AQUI</span><button class="rst" title="Volta ao código inicial do exercício">Recomeçar</button></div>`);
     const edHost = document.createElement("div"); ed.appendChild(edHost);
     const E = editor(edHost, st.code ?? ex.starter, v => { clearTimeout(ed._t); ed._t = setTimeout(() => P.set(key, { code: v }), 1200); });
-    ed.insertAdjacentHTML("beforeend", (PY_LOCAL ? `<div class="tools"><button class="pri teste">2 · Testar aqui</button><span class="hint">Roda o seu código e os testes aqui mesmo, no navegador.</span></div><pre class="out tout" hidden aria-live="polite"></pre>` : "") + `<div class="tools"><button class="${PY_LOCAL ? "" : "pri "}send">${PY_LOCAL ? "Ou copiar para o Colaboratory" : "2 · Copiar para o Colaboratory"}</button>${colabLink()}<span class="hint">Cole numa célula vazia do Colaboratory e rode com Shift + Enter.</span></div>
-      <div class="tools"><a class="nbbtn" href="${NB_URL}${ex.id}.ipynb" target="_blank" rel="noopener">📓 Ou abra o notebook pronto deste exercício ↗</a><span class="hint">Já vem com o enunciado e a correção.</span></div>
+    ed.insertAdjacentHTML("beforeend", (PY_LOCAL ? `<div class="tools"><button class="pri teste">2 · Testar aqui</button><span class="hint">Roda o seu código e os testes aqui mesmo, no navegador.</span></div><pre class="out tout" hidden aria-live="polite"></pre>` : "") + `<div class="tools"><a class="${PY_LOCAL ? "nbbtn" : "nbbtn pri"}" href="${NB_URL}${ex.id}.ipynb" target="_blank" rel="noopener">📓 ${PY_LOCAL ? "Ou abra" : "2 · Abra"} este exercício no Colaboratory ↗</a><span class="hint">O notebook já vem com o enunciado, uma célula para a sua solução e a correção automática.</span></div>
+      <div class="tools"><button class="send">Copiar meu código</button><span class="hint">Se já escreveu aqui: cole na primeira célula do notebook, logo abaixo da linha <code>%%writefile solucao.py</code>.</span></div>
       <div class="concl"><label>${PY_LOCAL ? "Se resolveu no Colaboratory: código de conclusão" : "3 · Código de conclusão"} <small>(aparece no Colaboratory quando todos os testes passam)</small></label>
       <div class="row" style="margin:4px 0 0"><input class="cc" placeholder="IA-XXXXXXXX" autocomplete="off" spellcheck="false"><button class="ok">Confirmar</button></div></div>
       <div class="tools"><button class="hintb" hidden>Pedir dica à IA</button></div>`);
     const send = $(".send", ed);
     send.onclick = async () => {
-      P.set(key, { code: E.get() }); const txt = celulaCorrecao(ex, E.get());
+      P.set(key, { code: E.get() }); const txt = E.get();
       const old = $(".manual", ed); if (old) old.remove();
-      if (!(await copiar(txt, send, PY_LOCAL ? "Ou copiar para o Colaboratory" : "2 · Copiar para o Colaboratory"))) {
+      if (!(await copiar(txt, send, "Copiar meu código"))) {
         send.closest(".tools").insertAdjacentHTML("afterend", `<div class="manual note">O navegador não deixou copiar sozinho. Clique dentro da caixa abaixo, aperte Ctrl+A e depois Ctrl+C (no celular: segure e escolha Selecionar tudo → Copiar).<textarea readonly rows="6" style="width:100%;font:13px/1.4 'JetBrains Mono',monospace;margin-top:6px"></textarea></div>`);
         const t = $(".manual textarea", ed); t.value = txt; t.focus(); t.select();
       }
@@ -1198,7 +1199,7 @@ function exCard(list, m, ex) {
 async function exercises(modId) {
   const m = await getMod(modId); renderNav({ mod: m.id });
   main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › <a href="#${m.id}">Módulo ${esc(m.num)}: ${esc(m.title)}</a> › Exercícios</div>${stepsBar(m, "ex")}<h1>Exercícios</h1>
-    <div class="howto"><b>Exercícios de código:</b> (1) escreva a solução na caixa; (2) clique em <b>Copiar para o Colaboratory</b>, cole numa célula do Colaboratory e rode: ele mostra o que seu programa imprime e cada teste com ✓ ou ✗; (3) quando tudo passar, o Colaboratory mostra um <b>código de conclusão</b>: cole aqui para marcar o exercício como resolvido. Os outros tipos de exercício são corrigidos aqui mesmo. O gabarito comentado aparece quando você acerta (ou se clicar em Ver gabarito).</div><div>${md(m.exIntro)}</div><div id="exl"></div>`;
+    <div class="howto"><b>Exercícios de código:</b> ${PY_LOCAL ? "escreva a solução na caixa e clique em <b>Testar aqui</b>: a correção roda no navegador e marca o exercício quando tudo passar. Se preferir o Colaboratory, use o botão do notebook do exercício." : "(1) clique em <b>Abra este exercício no Colaboratory</b>: o notebook já vem com o enunciado, uma célula para a sua solução e a correção; (2) escreva a solução e rode as células com Shift + Enter: a correção mostra cada teste com ✓ ou ✗; (3) quando tudo passar, aparece um <b>código de conclusão</b>: cole aqui para marcar o exercício como resolvido."} Os outros tipos de exercício são corrigidos aqui mesmo. O gabarito comentado aparece quando você acerta (ou se clicar em Ver gabarito).</div><div>${md(m.exIntro)}</div><div id="exl"></div>`;
   const list = $("#exl"); for (const ex of m.exercises) exCard(list, m, ex);
   const i = INDEX.findIndex(x => x.id === m.id), nx = INDEX[i + 1];
   list.insertAdjacentHTML("beforeend", `<div class="pager"><a href="#${m.id}"><button>← Visão geral do módulo</button></a>${nx ? `<a href="#${nx.id}"><button class="pri">Próximo módulo: ${esc(nx.title)} →</button></a>` : ""}</div>`);
