@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA do zero ao avançado</title>
+<meta name="claude:search" content="Curso interativo e gratuito de Inteligência Artificial com Python, do zero ao avançado, em português. A pessoa lê aulas, roda o código no Google Colaboratory e resolve exercícios corrigidos automaticamente, com progresso salvo e pontos de experiência. Cobre lógica, Python, dados, machine learning, redes neurais, visão computacional, LLMs, RAG, agentes e IA responsável. Parecido com uma plataforma de cursos online com juiz automático.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13262f);--ink:light-dark(#13242e,#e6efe9);--muted:light-dark(#5a6b72,#9fb3b8);--sea:light-dark(#bfe3ee,#1d4352);--line:light-dark(#d9dccb,#284450);--brown:light-dark(#a8551b,#e39a5c);--acc:light-dark(#d6127e,#ff5cad);--ok:light-dark(#1f7a3f,#5fd38a);--bad:light-dark(#b3261e,#ff8a80);--code:light-dark(#f3f4ea,#0a171d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;font-weight:800;margin:1.4em 0 .5em}h1{font-size:clamp(32px,5vw,50px);margin-top:.3em}h2{font-size:28px}h3{font-size:21px}
+a{color:var(--acc)}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.5}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:800;border-bottom:2px solid var(--ink)}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);padding:9px 16px;min-height:44px}button:hover{background:var(--sea)}button.pri{background:var(--ink);color:var(--bg)}button.pri:hover{background:var(--acc);border-color:var(--acc)}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button:disabled{opacity:.5;cursor:wait}
+textarea,input{font:16px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:8px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:14px;padding:10px 18px}
+#top a{color:var(--bg);text-decoration:none;font-weight:800;font-size:18px}
+#top .bar{flex:1;max-width:260px;height:8px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:4px;overflow:hidden;margin-left:auto}#top .bar i{display:block;height:100%;background:var(--acc);width:0}
+#top .pct{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+#menu{display:none;background:none;color:var(--bg);border-color:var(--bg);min-height:40px;padding:4px 12px}
+#wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 56px)}
+#nav{border-right:1px solid var(--line);padding:16px 12px 40px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:var(--bg)}
+#nav .m{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}
+#nav .m:hover,#nav .m.on{background:var(--sea)}#nav .m small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+#nav .sub{margin:2px 0 8px 18px;border-left:2px solid var(--line);padding-left:8px}#nav .sub a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:4px 6px;border-radius:6px;line-height:1.3}#nav .sub a.on{background:var(--sea);font-weight:600}#nav .sub a .d{color:var(--ok);font-weight:800}
+#main{padding:24px clamp(16px,4vw,48px) 80px;max-width:980px;width:100%}
+@media(max-width:860px){#wrap{grid-template-columns:minmax(0,1fr)}#nav{display:none;position:fixed;inset:56px 0 0 0;z-index:4;height:auto;width:100%}#nav.open{display:block}#menu{display:block}}
+</style>
+<header id="top"><button id="menu" aria-label="Abrir menu">☰</button><a href="#inicio">IA do zero ao avançado</a><div class="bar" aria-hidden="true"><i id="pbar"></i></div><span class="pct" id="ptxt">0%</span><span id="xp" title="Pontos de experiência: aula 10, pergunta 5, exercício 25">⭐ 0 XP</span></header>
+<div id="wrap"><nav id="nav" aria-label="Módulos"></nav><main id="main"><p>Carregando o curso…</p></main></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin:8px 0 24px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:60ch}
+.map{background:var(--sea);border-radius:14px;padding:18px;position:relative}
+.map svg{display:block;width:100%;height:auto}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin:16px 0}.stats b{display:block;font-size:34px;line-height:1;font-weight:800}.stats span{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--ink)}.card .n{font:600 13px "JetBrains Mono",monospace;color:var(--brown)}.card h3{margin:.25em 0 .35em;font-size:19px}.card p{margin:0 0 10px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.card.soon{opacity:.55}
+</style>
+<style>
+.crumb{font:600 13px "JetBrains Mono",monospace;color:var(--brown)}
+.cell{border:1px solid var(--line);border-radius:10px;margin:14px 0 18px;background:var(--panel);overflow:hidden}
+.cell .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-top:1px solid var(--line);align-items:center}
+.cell .tools button{min-height:38px;padding:6px 14px;font-size:14.5px}
+.tres{margin-top:10px;font:14px/1.5 Nunito,sans-serif;white-space:normal}.tres .tok{color:var(--ok,#1a7f37)}.tres .tno{color:var(--bad)}.tres small{color:var(--muted)}.cell .tools .hint{margin-left:auto;color:var(--muted);font-size:13px}
+.cell .ins{display:flex;gap:8px;align-items:flex-start;padding:8px;border-top:1px dashed var(--line);font-size:14px}.cell .ins textarea{flex:1;min-height:44px;height:60px;resize:vertical}
+.cell .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.colabbtn{display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border:1px solid var(--brown);border-radius:8px;color:var(--brown);font-weight:600;font-size:14px;text-decoration:none;background:var(--panel)}
+.colabbtn:hover{background:color-mix(in srgb,var(--brown) 12%,var(--panel))}
+.cell .note{padding:8px 12px;border-top:1px dashed var(--line);font-size:14px;background:color-mix(in srgb,var(--sea) 40%,var(--panel))}
+.cell details.expect{border-top:1px solid var(--line)}.cell details.expect summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px;color:var(--brown)}
+.cell .concl{padding:10px;border-top:1px solid var(--line)}.cell .concl label{font-weight:600;font-size:14.5px}.cell .concl small{font-weight:400;color:var(--muted)}
+.cell .concl input{font:600 16px "JetBrains Mono",monospace;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:14em;background:var(--land);color:var(--ink)}
+.out{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;white-space:pre-wrap;max-height:420px;overflow:auto;font-size:14px}
+.out.err{color:var(--bad)}.out img{max-width:100%;background:#fff;border-radius:6px;display:block;margin:6px 0}
+.CodeMirror{height:auto;font:14.5px/1.5 "JetBrains Mono",monospace;background:var(--code);color:var(--ink)}
+.CodeMirror-gutters{background:var(--code);border-right:1px solid var(--line)}.CodeMirror-linenumber{color:var(--muted)}.CodeMirror-cursor{border-left-color:var(--ink)}
+.cm-s-default .cm-keyword{color:var(--acc);font-weight:600}.cm-s-default .cm-string{color:var(--ok)}.cm-s-default .cm-comment{color:var(--muted);font-style:italic}.cm-s-default .cm-number{color:var(--brown)}.cm-s-default .cm-builtin,.cm-s-default .cm-def{color:light-dark(#1b5fa8,#7cc4ff)}.cm-s-default .cm-variable,.cm-s-default .cm-property{color:var(--ink)}
+.CodeMirror-selected{background:var(--sea)!important}
+.quiz{border:2px solid var(--ink);border-radius:12px;padding:16px;margin:22px 0;background:var(--panel)}
+.quiz .qt{font-weight:800;font-size:13px;color:var(--brown);font-family:"JetBrains Mono",monospace}
+.opts{display:grid;gap:8px;margin:10px 0}.opts button{text-align:left;font-weight:400;border-color:var(--line);line-height:1.4}.opts button.sel{border-color:var(--ink);background:var(--sea);font-weight:600}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--panel))}.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.fb{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--code)}.fb.ok{border-left:4px solid var(--ok)}.fb.no{border-left:4px solid var(--bad)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.done-btn{margin-top:28px}
+.bc{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bc a{color:var(--ink);font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.steps a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 10px;border-radius:19px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:600 14px "JetBrains Mono",monospace;background:var(--panel)}
+.steps a.dn{background:var(--ok);border-color:var(--ok);color:#fff}.steps a.cur{border:2.5px solid var(--acc);color:var(--acc)}.steps a.dn.cur{color:#fff}
+.topnav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.lessons{list-style:none;padding:0;margin:18px 0;counter-reset:l}.lessons li{border:1px solid var(--line);background:var(--panel);border-radius:10px;margin:8px 0}.lessons a{display:flex;gap:14px;align-items:center;padding:12px 16px;color:var(--ink);text-decoration:none}.lessons a:hover{border-color:var(--ink);background:var(--sea)}
+.lessons .num{flex:none;width:34px;height:34px;border-radius:17px;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 14px "JetBrains Mono",monospace}.lessons .dn .num{background:var(--ok);border-color:var(--ok);color:#fff}.lessons .t{font-weight:600}.lessons small{display:block;color:var(--muted);font-weight:400}
+.howto{background:var(--sea);border-radius:10px;padding:12px 16px;margin:12px 0 4px;font-size:15px}
+.cell .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);background:var(--code)}
+.cell .head .lbl{font:600 12.5px "JetBrains Mono",monospace;color:var(--muted);margin-right:auto}
+.cell .head button{min-height:36px;padding:4px 14px;font-size:14.5px}
+.cell.colab{border-color:var(--brown)}.cell.colab .head{background:color-mix(in srgb,var(--brown) 12%,var(--panel))}.cell.colab .lbl{color:var(--brown)}
+.ex{border:1px solid var(--line);border-radius:12px;margin:22px 0;background:var(--panel)}
+.ex>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ex>summary::-webkit-details-marker{display:none}
+.ex>summary b{font-size:18px}.ex>summary .st{margin-left:auto;font:600 13px "JetBrains Mono",monospace}.st.ok{color:var(--ok)}.st.try{color:var(--brown)}
+.ex .body{padding:0 16px 16px}
+.res{list-style:none;padding:0;margin:10px 0}.res li{padding:6px 0 6px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15px}.res li::before{position:absolute;left:4px;font-weight:800}.res li.ok::before{content:"✓";color:var(--ok)}.res li.no::before{content:"✗";color:var(--bad)}.res li small{display:block;color:var(--muted);white-space:pre-wrap}
+.banner{padding:12px 14px;border-radius:10px;font-weight:600;margin:10px 0}.banner.ok{background:color-mix(in srgb,var(--ok) 16%,var(--panel));border:1.5px solid var(--ok)}.banner.no{background:color-mix(in srgb,var(--bad) 10%,var(--panel));border:1.5px solid var(--bad)}
+.sol{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px}
+.ai{white-space:pre-wrap;background:var(--code);border-left:4px solid var(--acc);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.status{font:13px "JetBrains Mono",monospace;color:var(--muted)}
+.lab{border:2px solid var(--acc);border-radius:12px;margin:22px 0;background:var(--panel);overflow:hidden}
+.lab .lh{background:color-mix(in srgb,var(--acc) 12%,var(--panel));padding:8px 14px;font:600 12.5px "JetBrains Mono",monospace;color:var(--acc)}
+.lab .lb{padding:12px 14px}.lab label{display:block;font-weight:600;font-size:14px;margin:8px 0 4px}.lab textarea{width:100%;font:15px/1.5 Nunito,sans-serif;min-height:70px;resize:vertical}
+.lab .log{list-style:none;padding:0;margin:10px 0;font:13.5px "JetBrains Mono",monospace}.lab .log li{padding:6px 8px;border-left:3px solid var(--brown);background:var(--code);margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.case{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}.case pre{max-height:180px;overflow:auto;margin:6px 0 0;white-space:pre-wrap}
+</style>
+
+<style>
+/* ---------- visual divertido ---------- */
+:root{--bg:light-dark(#f6f4ff,#14112a);--panel:light-dark(#ffffff,#1e1a3a);--ink:light-dark(#241f3d,#efecff);--muted:light-dark(#68628a,#aaa4cc);--sea:light-dark(#ebe5ff,#2d2660);--line:light-dark(#e2dcf7,#383166);--brown:light-dark(#e8590c,#ff9c5b);--acc:light-dark(#6d3cf0,#a98bff);--ok:light-dark(#12a150,#4fe08f);--bad:light-dark(#e03131,#ff8787);--code:light-dark(#f6f3ff,#110e22);--land:var(--panel);--sun:#ffc933;--mc:var(--acc)}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg) radial-gradient(circle at 12% 0%,light-dark(#efe8ff,#1d1840) 0,transparent 40%)}
+h1,h2,h3,.card h3,.ex>summary b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,48px)}
+button{border-radius:12px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s,background .15s}
+button:hover{background:var(--sea);transform:translateY(-1px)}button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 3px 0 light-dark(#4a22b8,#6a4bd6)}button.pri:hover{background:light-dark(#7b4ff5,#b79cff);border-color:light-dark(#7b4ff5,#b79cff)}
+#top{background:linear-gradient(90deg,#5b2ee0,#b5389f);color:#fff}#top a{color:#fff}
+#top .bar{background:rgba(255,255,255,.25);height:10px;border-radius:5px}#top .bar i{background:var(--sun);border-radius:5px}
+#top .pct{color:#fff}#menu{color:#fff;border-color:#fff;box-shadow:none}
+#xp{font:800 14px Nunito,sans-serif;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;white-space:nowrap}
+#nav .m{border-radius:12px;display:flex;gap:10px;align-items:flex-start}#nav .m .em{font-size:20px;line-height:1.2;flex:none;width:26px;text-align:center}
+#nav .m:hover,#nav .m.on{background:var(--sea)}#nav .m.on{box-shadow:inset 4px 0 0 var(--mc)}
+.cards .card{border:2px solid var(--line);border-radius:18px;border-top:6px solid var(--mc);transition:transform .12s,box-shadow .12s;position:relative}
+.cards .card:hover{transform:translateY(-3px);box-shadow:0 8px 0 -2px var(--line);border-color:var(--mc)}
+.card .em{font-size:30px;line-height:1;margin-bottom:6px;display:block}.card .n{color:var(--mc);font-family:"JetBrains Mono",monospace}
+.card .badge{position:absolute;top:12px;right:12px;background:var(--ok);color:#fff;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.prog{height:10px;border-radius:5px;background:var(--sea)}.prog i{background:var(--mc);border-radius:5px}
+.map{background:linear-gradient(160deg,light-dark(#e9e2ff,#251f4d),light-dark(#fff1d6,#2b2140));border-radius:22px}
+.crumb{color:var(--acc);font-family:"JetBrains Mono",monospace}
+.stats b{font-family:Fredoka,sans-serif;font-weight:600;color:var(--acc)}
+.modhead{display:flex;gap:14px;align-items:center}.modhead .em{font-size:52px;line-height:1;background:color-mix(in srgb,var(--mc) 16%,var(--panel));border-radius:20px;padding:10px 12px}
+.steps a{border:2px solid var(--line);font-family:"JetBrains Mono",monospace}.steps a.cur{border:2.5px solid var(--mc);color:var(--mc);transform:scale(1.08)}
+.steps a.dn{background:var(--ok);border-color:var(--ok)}
+.lessons li{border:2px solid var(--line);border-radius:14px}.lessons .num{border:2px solid var(--mc);color:var(--mc)}.lessons .dn .num{color:#fff}
+.howto{background:color-mix(in srgb,var(--sun) 22%,var(--panel));border:2px solid color-mix(in srgb,var(--sun) 60%,var(--panel));border-radius:16px}
+.cell{border:2px solid var(--line);border-radius:16px}
+.cell .head .lbl{color:var(--acc)}
+.cell.colab{border-color:color-mix(in srgb,var(--brown) 55%,var(--line))}.cell.colab .lbl{color:var(--brown)}
+.colabbtn{border-radius:12px;border:2px solid var(--brown);box-shadow:0 3px 0 color-mix(in srgb,var(--brown) 45%,var(--line))}
+.quiz{border:2px solid var(--acc);border-radius:18px;background:color-mix(in srgb,var(--acc) 5%,var(--panel))}
+.quiz .qt{color:var(--acc);font-family:"JetBrains Mono",monospace}
+.opts button{border-radius:12px;box-shadow:0 2px 0 var(--line)}
+.fb{border-radius:12px}
+.ex{border:2px solid var(--line);border-radius:18px}.ex[open]{border-color:color-mix(in srgb,var(--mc) 50%,var(--line))}
+.st.ok{background:var(--ok);color:#fff!important;border-radius:20px;padding:2px 10px}
+.banner{border-radius:14px}
+.lab{border-radius:18px}
+.pager{border-top:2px dashed var(--line)}
+.CodeMirror,code,pre,.mono,.status,.out{font-family:"JetBrains Mono",ui-monospace,monospace}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:800;font-size:16px;opacity:0;transition:opacity .25s,transform .25s;z-index:50;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.confete{position:fixed;width:9px;height:14px;border-radius:2px;z-index:49;pointer-events:none}
+</style>
+<style>
+.lesinfo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:color-mix(in srgb,var(--mc) 9%,var(--panel));border:2px solid color-mix(in srgb,var(--mc) 30%,var(--line));border-radius:14px;padding:10px 14px;margin:-6px 0 18px;font-size:15px}
+.lesinfo b{white-space:nowrap}.lesinfo ul{margin:0;padding-left:18px}.lesinfo li{margin:1px 0}
+.nbbtn{margin-left:auto;font-weight:800;color:var(--brown);text-decoration:none;border:2px solid var(--brown);border-radius:12px;padding:3px 10px;white-space:nowrap;background:var(--panel)}.cell .tools .nbbtn{margin-left:0}
+.lessons .min{margin-left:auto;font:600 12.5px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
+.refs{border:2px dashed color-mix(in srgb,var(--mc) 45%,var(--line));border-radius:16px;padding:6px 16px 10px;margin:24px 0}.refs h2{margin-top:.6em;font-size:22px}
+.lrefs{margin:28px 0 8px;padding:4px 16px 8px}.lrefs h3{margin:.6em 0 .2em;font-size:18px}.lrefs a.ref{padding:6px 0}.refs a.ref{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.refs a.ref:last-child{border:0}.refs a.ref b{color:var(--mc)}.refs a.ref small{display:block;color:var(--muted);font-size:14px}
+#nav .tools{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+.busca{width:100%;font:17px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);margin:8px 0 16px}
+.letra{font-size:22px;margin:1.2em 0 .3em;color:var(--acc)}
+.gterm{padding:8px 0;border-bottom:1px solid var(--line)}.gterm p{margin:2px 0 0;color:var(--ink)}
+.modtag{font-size:12.5px;font-weight:700;color:var(--mc);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--mc) 40%,var(--line));border-radius:20px;padding:1px 8px;white-space:nowrap}
+.gbox{background:color-mix(in srgb,var(--sun) 18%,var(--panel));border-radius:14px;padding:10px 14px;margin:6px 0 10px}.gbox div{margin:4px 0}
+a.hit{display:block;border:2px solid var(--line);border-left:6px solid var(--mc);border-radius:12px;padding:10px 14px;margin:10px 0;color:var(--ink);text-decoration:none;background:var(--panel)}a.hit:hover{border-color:var(--mc)}
+a.hit .hk{display:block;font:600 12px "JetBrains Mono",monospace;color:var(--mc)}a.hit small{display:block;color:var(--muted);margin-top:3px}mark{background:var(--sun);color:#222;border-radius:3px}
+.selos{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin:14px 0}
+.selo{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;border-radius:16px;border:2px dashed var(--line);text-decoration:none;color:var(--muted);overflow:hidden;filter:grayscale(1);opacity:.75}
+.selo span{font-size:28px}.selo b{font:700 13px "JetBrains Mono",monospace}.selo i{position:absolute;left:0;bottom:0;height:5px;background:var(--mc)}
+.selo.on{filter:none;opacity:1;border:2px solid var(--mc);background:color-mix(in srgb,var(--mc) 12%,var(--panel));color:var(--ink)}
+.nomelbl{display:block;font-weight:700;margin:10px 0}.nomelbl input{display:block;width:min(420px,100%);margin-top:6px;font:17px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line)}
+.pratica{border:2px solid color-mix(in srgb,var(--mc,var(--acc)) 50%,var(--line));border-radius:16px;padding:14px 18px;margin:22px 0;background:var(--panel)}
+.pratica .qt{font:700 12px JetBrains Mono,monospace;letter-spacing:.06em;color:var(--mc,var(--acc))}
+.pz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.pzl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.pzpool,.pzresp{min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}.pzresp{border-style:solid;background:color-mix(in srgb,var(--acc) 4%,var(--panel))}
+.pzb{text-align:left;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel);cursor:pointer;font-size:14px}.pzb:hover{border-color:var(--acc)}.pzb code{background:none;white-space:pre;font-size:14px}
+.pzb.pzerr{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel))}.pzvazio{color:var(--muted);font-size:13px;padding:6px}
+.lacpre{background:var(--code,#f6f4fb);padding:12px;border-radius:10px;overflow-x:auto;line-height:2}.lac{font:14px JetBrains Mono,monospace;border:1.5px solid var(--line);border-radius:6px;padding:1px 4px;margin:0 2px}.lac.lok{border-color:var(--ok,#1a7f37);background:color-mix(in srgb,#1a7f37 8%,#fff)}.lac.lno{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,#fff)}
+.rvcard{display:block;margin:14px 0 6px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--sun) 22%,var(--panel));color:var(--ink);text-decoration:none;font-size:15px}.rvcard:hover{outline:2px solid var(--sun)}
+.rvcomo{margin-top:26px;color:var(--muted)}
+@media(max-width:700px){.pz{grid-template-columns:1fr}}
+.btnlike{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--panel)}.btnlike:hover{border-color:var(--acc)}.caviso{font-size:12px;color:#6b6780;margin-top:18px;border-top:1px solid #e5e0f5;padding-top:10px}.pessoal{font-size:14.5px;color:var(--muted);margin:-4px 0 14px}.cert{margin:24px 0;padding:36px 32px;border:3px solid var(--acc);outline:2px solid var(--sun);outline-offset:-12px;border-radius:18px;text-align:center;background:var(--panel)}
+.cert.rascunho{opacity:.55}.cselo{font-size:48px}.ctit{font:600 30px Fredoka,Nunito,sans-serif;color:var(--acc);margin:6px 0 10px}
+.cnome{font:600 34px Fredoka,Nunito,sans-serif;border-bottom:2px solid var(--line);display:inline-block;padding:0 20px 4px;margin:4px 0 12px}
+.cmods{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0;font-size:13px}.cmods span{border:1px solid var(--line);border-radius:20px;padding:2px 9px}.cdata{color:var(--muted)}
+.novi{border-left:4px solid var(--acc);padding:4px 14px;margin:14px 0}.novi p{margin:4px 0}
+.demo{border:2px solid var(--acc);border-radius:18px;margin:22px 0;overflow:hidden;background:var(--panel)}
+.demo .dh{background:color-mix(in srgb,var(--acc) 12%,var(--panel));padding:8px 14px;font:600 12.5px "JetBrains Mono",monospace;color:var(--acc)}
+.demo .dbody{display:flex;flex-wrap:wrap;gap:14px;padding:14px}.demo canvas{width:min(480px,100%);height:auto;aspect-ratio:3/2;border-radius:12px;border:2px solid var(--line);cursor:crosshair;background:#fff;touch-action:manipulation}
+.demo .dside{display:flex;flex-direction:column;gap:8px;min-width:170px;flex:1}.demo .dlab{font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:-2px}.demo .dcor{display:flex;gap:6px}.demo .dcor button{flex:1;padding:6px}.demo .dcor button.on{border-color:var(--ink);background:var(--sea)}
+.demo .dstat{font:14px/1.6 "JetBrains Mono",monospace;background:var(--code);border-radius:10px;padding:8px 10px;min-height:76px}
+.soPC{display:none}
+@media(max-width:700px){#top .bar,#top .pct{display:none}#top a{font-size:16px}.soPC{display:block;background:color-mix(in srgb,var(--sun) 25%,var(--panel));border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0}.cert{padding:24px 14px}.cnome{font-size:26px}}
+@media print{#top,#nav,.noprint,.pager,.toast{display:none!important}#wrap{display:block}#main{max-width:none;padding:0}.cert{opacity:1;margin:0;break-inside:avoid}body{background:#fff}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => window.marked ? marked.parse(s || "").replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"') : "<pre>" + esc(s) + "</pre>";
+const main = $("#main"), nav = $("#nav");
+let INDEX = [], MODS = {}, GRADER = "", NSKEY = "geral";
+
+/* ---------- progresso ---------- */
+const P = {
+  d: {}, db: null, col: null,
+  load() { try { this.d = JSON.parse(localStorage.getItem("iacurso.prog") || "{}"); } catch (e) { this.d = {}; } },
+  saveLocal() { try { localStorage.setItem("iacurso.prog", JSON.stringify(this.d)); } catch (e) {} },
+  get(k) { return this.d[k]; },
+  set(k, v) {
+    const antes = (this.d[k] || {}).ok;
+    this.d[k] = Object.assign({}, this.d[k] || {}, v, { t: Date.now() });
+    if (!antes && this.d[k].ok) try { premiar(k); } catch (e) {}
+    this.saveLocal(); updateTotals();
+    if (this.col) { try { this.db.doc(this.col + "/" + k.replace(/[^A-Za-z0-9_-]/g, "_")).set({ k, v: this.d[k] }).catch(() => {}); } catch (e) {} }
+  },
+  async remote() {
+    try {
+      const c = window.claude; if (!c || !c.use) return;
+      const db = await c.use("db"), user = await c.use("user"); if (!db || !user) return;
+      const id = await user.id(); if (!id) return;
+      this.db = db; this.col = "data/users/" + id + "/prog";
+      const snap = await db.collection(this.col).get();
+      let changed = false;
+      for (const doc of snap.docs || []) {
+        const x = doc.data(); if (!x || !x.k || !x.v) continue;
+        const cur = this.d[x.k];
+        if (!cur || (x.v.t || 0) > (cur.t || 0)) { this.d[x.k] = Object.assign({}, x.v); changed = true; }
+      }
+      if (changed) { this.saveLocal(); updateTotals(); route(); }
+    } catch (e) { /* segue só com o navegador */ }
+  }
+};
+
+/* ---------- Google Colaboratory ---------- */
+const COLAB = "https://colab.research.google.com/#create=true";
+const REPO_URL = "https://github.com/curso-ia-do-zero/curso", NB_URL = "https://colab.research.google.com/github/curso-ia-do-zero/curso/blob/main/";
+const MARCA = "# ===== CORREÇÃO AUTOMÁTICA";
+function fnv(str) { let h = 0x811c9dc5; for (const by of new TextEncoder().encode(str)) { h ^= by; h = Math.imul(h, 0x01000193) >>> 0; } return h; }
+const codigoConclusao = id => "IA-" + fnv("iacurso:" + id).toString(16).toUpperCase().padStart(8, "0");
+async function copiar(texto, btn, rotulo) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) {
+    try { const t = document.createElement("textarea"); t.value = texto; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch (e2) {}
+  }
+  btn.textContent = ok ? "Copiado ✓ agora cole no Colaboratory" : "Não deu para copiar: selecione o código e use Ctrl+C";
+  setTimeout(() => btn.textContent = rotulo, 3000);
+  return ok;
+}
+const colabLink = () => `<a class="colabbtn" href="${COLAB}" target="_blank" rel="noopener">Abrir o Colaboratory ↗</a>`;
+const TQ = "'".repeat(3);
+function pyStr(code) {
+  const c = code.replace(/\s+$/, "") + "\n";
+  if (!c.includes(TQ)) return "r" + TQ + "\n" + c + TQ;
+  return JSON.stringify(c);
+}
+const J2 = v => JSON.stringify(JSON.stringify(v));
+function celulaCorrecao(ex, codigo) {
+  const ins = ex.io.length ? ex.io[0].in : [];
+  return `# Curso "IA do zero ao avançado" · exercício ${ex.num}: ${ex.title.replace(/\n/g, " ")}
+# Rode esta célula no Colaboratory (Shift + Enter). Seu código está entre as aspas abaixo.
+# Pode corrigir aqui mesmo ou na página do curso (e copiar de novo).
+
+SEU_CODIGO = ${pyStr(codigo)}
+
+${MARCA}: não altere daqui para baixo =====
+import json as _j, base64 as _b
+_G = {}
+exec(_j.loads(${J2(GRADER)}), _G)
+_ID = ${JSON.stringify(ex.id)}
+_T = _j.loads(${J2(ex.tests || [])})
+_IO = _j.loads(${J2(ex.io || [])})
+_S = _j.loads(${J2(ex.setup || "")})
+_IN = _j.loads(${J2(ins)})
+def _corrigir():
+    cod = SEU_CODIGO.lstrip("\\n")
+    ns = {}
+    if _S: _G["run_cell"](_S, ns)
+    r = _G["run_cell"](cod, ns, list(_IN))
+    print("=" * 60); print("SEU PROGRAMA RODOU ASSIM" + (" (entradas de exemplo: " + ", ".join(_IN) + ")" if _IN else "") + ":"); print("=" * 60)
+    print(r["out"] if r["out"].strip() else "(nada foi impresso)")
+    if r["error"]: print("ERRO →", r["error"])
+    try:
+        from IPython.display import display, Image
+        for im in r["images"]: display(Image(data=_b.b64decode(im)))
+    except Exception: pass
+    g = _G["grade"](cod, _T, _IO, _S)
+    print(); print("=" * 60); print("CORREÇÃO AUTOMÁTICA"); print("=" * 60)
+    for t in g["results"]:
+        print(("✓ " if t["ok"] else "✗ ") + t["name"] + ("" if t["ok"] else "\\n    → " + t["msg"]))
+    print()
+    if g["ok"]:
+        h = 0x811c9dc5
+        for by in ("iacurso:" + _ID).encode():
+            h = ((h ^ by) * 0x01000193) & 0xFFFFFFFF
+        print("PARABÉNS! Todos os testes passaram.")
+        print("CÓDIGO DE CONCLUSÃO:  IA-%08X" % h)
+        print("Cole esse código na página do curso para marcar o exercício como resolvido.")
+    else:
+        n = sum(t["ok"] for t in g["results"])
+        print(f"{n} de {len(g['results'])} testes passaram. Ajuste o código e rode de novo.")
+_corrigir()
+`;
+}
+
+/* ---------- editor ---------- */
+function editor(host, value, onChange) {
+  if (window.CodeMirror) {
+    const cm = CodeMirror(host, { value, mode: "python", lineNumbers: true, indentUnit: 4, tabSize: 4, viewportMargin: Infinity, lineWrapping: false,
+      extraKeys: { Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    "), "Shift-Enter": () => host.dispatchEvent(new CustomEvent("run")), "Ctrl-Enter": () => host.dispatchEvent(new CustomEvent("run")) } });
+    if (onChange) cm.on("change", () => onChange(cm.getValue()));
+    return { get: () => cm.getValue(), set: v => cm.setValue(v), refresh: () => cm.refresh() };
+  }
+  const ta = document.createElement("textarea"); ta.value = value; ta.rows = Math.max(4, value.split("\n").length + 1); ta.style.width = "100%"; ta.spellcheck = false;
+  ta.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); } });
+  if (onChange) ta.addEventListener("input", () => onChange(ta.value));
+  host.appendChild(ta); return { get: () => ta.value, set: v => ta.value = v, refresh() {} };
+}
+function showOut(el, r) {
+  el.hidden = false; el.className = "out"; el.innerHTML = "";
+  const txt = (r.out || "");
+  if (txt) el.appendChild(document.createTextNode(txt));
+  for (const b64 of r.images || []) { const img = document.createElement("img"); img.src = "data:image/png;base64," + b64; img.alt = "Gráfico gerado pelo código"; el.appendChild(img); }
+  if (r.error) { const s = document.createElement("span"); s.style.color = "var(--bad)"; s.textContent = (txt && !txt.endsWith("\n") ? "\n" : "") + r.error; el.appendChild(s); }
+  if (!txt && !r.error && !(r.images || []).length) el.textContent = "(o código rodou sem mostrar nada na tela)";
+}
+
+
+/* ---------- Python no navegador (só fora do Claude: GitHub Pages ou servidor próprio) ---------- */
+const QS = new URLSearchParams(location.search);
+const PY_LOCAL = !window.claude && !/claude/i.test(location.hostname);
+const CPATH = f => (PY_LOCAL && !QS.has("pasta") ? "conteudo-" : "content/") + f;
+const PYO_BASE = QS.get("pyo") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
+let PYO = null;
+function pyStatus(el, txt) { if (el) { el.hidden = false; el.className = "out"; el.textContent = txt; } }
+async function pyodide(statusEl) {
+  if (!PYO) PYO = (async () => {
+    pyStatus(statusEl, "Preparando o Python no navegador. Só na primeira vez: pode levar de 10 a 40 segundos…");
+    if (!window.loadPyodide) await new Promise((ok, falhou) => {
+      const s = document.createElement("script"); s.src = PYO_BASE + "pyodide.js";
+      s.onload = ok; s.onerror = () => falhou(new Error("não foi possível baixar o Python")); document.head.appendChild(s);
+    });
+    const py = await loadPyodide({ indexURL: PYO_BASE });
+    py.runPython(`import os, json\nos.environ["MPLBACKEND"] = "AGG"\n_G = {}\n_NS = {}`);
+    py.globals.get("_G").set("__src__", GRADER);
+    py.runPython(`exec(_G["__src__"], _G)
+def _rodar(code, chave, entradas):
+    ns = _NS.setdefault(chave, {"__name__": "__main__"})
+    return json.dumps(_G["run_cell"](code, ns, json.loads(entradas)))
+def _testar(code, testes, io, setup, entradas):
+    ns = {"__name__": "__main__"}
+    if setup: _G["run_cell"](setup, ns)
+    r = _G["run_cell"](code.lstrip("\\n"), ns, json.loads(entradas))
+    g = _G["grade"](code.lstrip("\\n"), json.loads(testes), json.loads(io), setup)
+    return json.dumps({"run": r, "grade": g})`);
+    for (const f of ["plantas.csv", "imoveis.csv", "pinguins_bruto.csv"]) {
+      try { const r = await fetch(f); if (r.ok) py.FS.writeFile(f, new Uint8Array(await r.arrayBuffer())); } catch (e) {}
+    }
+    return py;
+  })();
+  try { return await PYO; } catch (e) { PYO = null; throw e; }
+}
+async function pyPrep(code, statusEl) {
+  const py = await pyodide(statusEl);
+  const pkgs = /^\s*(import|from)\s+(numpy|pandas|sklearn|matplotlib|scipy|joblib)/m.test(code);
+  if (pkgs) pyStatus(statusEl, "Carregando as bibliotecas que este código usa (NumPy, pandas, scikit-learn…)…");
+  await py.loadPackagesFromImports(code);
+  pyStatus(statusEl, "Rodando…");
+  await new Promise(r => setTimeout(r, 30));
+  return py;
+}
+async function rodarAqui(code, chave, entradas, outEl) {
+  try {
+    const py = await pyPrep(code, outEl);
+    const r = JSON.parse(py.globals.get("_rodar")(code, chave, JSON.stringify(entradas || [])));
+    showOut(outEl, r);
+  } catch (e) {
+    pyStatus(outEl, "Não foi possível rodar aqui (" + (e.message || e) + "). Use o botão do Colaboratory.");
+  }
+}
+async function testarAqui(ex, code, outEl) {
+  const ins = ex.io && ex.io.length ? ex.io[0].in : [];
+  const py = await pyPrep(code + "\n" + (ex.setup || "") + "\n" + (ex.tests || []).join("\n"), outEl);
+  return JSON.parse(py.globals.get("_testar")(code, JSON.stringify(ex.tests || []), JSON.stringify(ex.io || []), ex.setup || "", JSON.stringify(ins)));
+}
+
+/* ---------- caixa de código (roda no Colaboratory) ---------- */
+function codeCell(container, code, b, colabOnly) {
+  const box = document.createElement("div"); box.className = "cell" + (colabOnly ? " colab" : "");
+  const aqui = PY_LOCAL && !colabOnly;
+  box.innerHTML = `<div class="head"><span class="lbl">${colabOnly ? "PARA O GOOGLE COLABORATORY · usa recursos de lá" : aqui ? "PYTHON · rode aqui ou no Colaboratory" : "PYTHON · copie e rode no Colaboratory"}</span>${aqui ? `<button class="pri run">▶ Rodar aqui</button><button class="cp">Copiar código</button>` : `<button class="pri cp">Copiar código</button>`}${colabLink()}</div>`;
+  const ed = document.createElement("div"); box.appendChild(ed);
+  container.appendChild(box);
+  if (window.CodeMirror) CodeMirror(ed, { value: code, mode: "python", lineNumbers: true, readOnly: true, viewportMargin: Infinity, cursorBlinkRate: -1 });
+  else { const p = document.createElement("pre"); p.style.margin = "0"; p.textContent = code; ed.appendChild(p); }
+  const cp = $(".cp", box); cp.onclick = () => copiar(code, cp, "Copiar código");
+  if (aqui) {
+    const out = document.createElement("pre"); out.className = "out"; out.hidden = true; out.setAttribute("aria-live", "polite"); box.appendChild(out);
+    const run = $(".run", box), chave = NSKEY;
+    run.onclick = async () => { run.disabled = true; await rodarAqui(code, chave, (b && b.in) || [], out); run.disabled = false; };
+    if (b && b.in && b.in.length) box.insertAdjacentHTML("beforeend", `<div class="note">Este programa pede dados. Aqui na página, o botão ▶ Rodar aqui usa as entradas de exemplo: <b>${b.in.map(esc).join("</b>, <b>")}</b>. No Colaboratory, digite esses valores quando aparecer a caixinha.</div>`);
+  }
+  else if (b && b.in && b.in.length) box.insertAdjacentHTML("beforeend", `<div class="note">Este programa pede dados. Quando o Colaboratory mostrar a caixinha embaixo da célula, digite <b>${b.in.map(esc).join("</b> e Enter, depois <b>")}</b> e Enter.</div>`);
+  if (b && (b.o !== undefined || b.e)) {
+    const d = document.createElement("details"); d.className = "expect";
+    d.innerHTML = `<summary>Ver a saída esperada</summary>`;
+    const out = document.createElement("pre"); out.className = "out"; d.appendChild(out);
+    showOut(out, { out: b.o || "", error: b.e, images: b.img || [] });
+    box.appendChild(d);
+  }
+}
+
+
+/* ---------- prática curta na página: montar o código (Parsons) e completar lacunas ---------- */
+function embaralhar(arr, semente) {
+  let h = fnv(semente) || 1; const a = arr.slice();
+  const rnd = () => { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function parsonsBlock(container, b, key, aoTerminar) {
+  const box = document.createElement("div"); box.className = "pratica";
+  const todas = b.lines.map((t, i) => ({ t, ok: i })).concat(b.distr.map(t => ({ t, ok: -1 })));
+  let pool = embaralhar(todas, key);
+  if (pool.every((x, i) => x.ok === i)) pool = pool.slice(1).concat(pool[0]);
+  let resp = [];
+  const ja = (P.get(key) || {}).ok;
+  box.innerHTML = `<div class="qt">🧩 MONTE O CÓDIGO${b.distr.length ? ` · cuidado: ${b.distr.length === 1 ? "um bloco sobra" : b.distr.length + " blocos sobram"}` : ""}</div><div class="q">${md(b.q)}</div>
+    <div class="pz"><div><div class="pzl">Blocos disponíveis (clique para usar)</div><div class="pzpool" role="list"></div></div>
+    <div><div class="pzl">Seu programa, de cima para baixo (clique num bloco para devolver)</div><div class="pzresp" role="list"></div></div></div>
+    <div class="row"><button class="pri chk">Conferir</button><button class="zer">Recomeçar</button></div><div class="fb" hidden aria-live="polite"></div>`;
+  container.appendChild(box);
+  const poolEl = $(".pzpool", box), respEl = $(".pzresp", box), fb = $(".fb", box);
+  const bloco = (x, onde) => { const bt = document.createElement("button"); bt.className = "pzb"; bt.setAttribute("role", "listitem");
+    bt.innerHTML = `<code>${esc(x.t.split(" ⏎ ").join("\n").replace(/^ +/gm, m => "\u00a0".repeat(m.length)))}</code>`; bt.onclick = () => { if (onde === "pool") { pool = pool.filter(y => y !== x); resp.push(x); } else { resp = resp.filter(y => y !== x); pool.push(x); } desenhar(); fb.hidden = true; }; return bt; };
+  function desenhar() {
+    poolEl.innerHTML = ""; respEl.innerHTML = "";
+    pool.forEach(x => poolEl.appendChild(bloco(x, "pool"))); resp.forEach(x => respEl.appendChild(bloco(x, "resp")));
+    if (!pool.length) poolEl.innerHTML = `<span class="pzvazio">(todos os blocos foram usados)</span>`;
+    if (!resp.length) respEl.innerHTML = `<span class="pzvazio">(clique nos blocos disponíveis para montar o programa)</span>`;
+  }
+  const sucesso = salvar => {
+    fb.hidden = false; fb.className = "fb ok";
+    fb.innerHTML = `<b>🎉 Isso mesmo!</b>${b.o ? ` Quando roda, o programa mostra:<pre class="out">${esc(b.o)}</pre>` : ""}`;
+    if (salvar) { P.set(key, { ok: true }); if (aoTerminar) aoTerminar(true); }
+  };
+  $(".chk", box).onclick = () => {
+    const certo = resp.length === b.lines.length && resp.every((x, i) => x.ok === i);
+    if (certo) return sucesso(!(P.get(key) || {}).ok || !!aoTerminar);
+    if (!resp.length) { fb.hidden = false; fb.className = "fb no"; fb.innerHTML = "<b>💡 Comece montando:</b> clique nos blocos disponíveis, na ordem em que o programa deve rodar."; return; }
+    let n = 0; while (n < resp.length && resp[n].ok === n) n++;
+    const usouSobra = resp.some(x => x.ok === -1);
+    fb.hidden = false; fb.className = "fb no";
+    fb.innerHTML = `<b>💡 Ainda não.</b> ` + (resp.length < b.lines.length && n === resp.length ? `As ${n} linhas que você colocou estão na ordem certa, mas falta${b.lines.length - n > 1 ? "m" : ""} ${b.lines.length - n}.` :
+      `${n ? `As ${n} primeira${n > 1 ? "s" : ""} linha${n > 1 ? "s estão certas" : " está certa"}; a linha ${n + 1} não é a próxima.` : "A primeira linha ainda não é a certa."}${usouSobra ? " Atenção: um dos blocos que você usou não faz parte da solução." : ""}`);
+    [...respEl.children].forEach((el, i) => el.classList.toggle("pzerr", i === n));
+    if (aoTerminar) aoTerminar(false);
+  };
+  $(".zer", box).onclick = () => { pool = embaralhar(todas, key + Date.now()); resp = []; desenhar(); fb.hidden = true; };
+  desenhar();
+  if (ja && !aoTerminar) { resp = b.lines.map((t, i) => todas[i]); pool = todas.filter(x => x.ok === -1); desenhar(); sucesso(false); }
+}
+const normCod = s => String(s).replace(/'/g, '"').replace(/\s+/g, "");
+function lacunasBlock(container, b, key, aoTerminar) {
+  const box = document.createElement("div"); box.className = "pratica";
+  let tent = 0;
+  const html = esc(b.code).replace(/⟦(\d+)⟧/g, (_, i) => { const w = Math.max(...b.ans[i].map(a => a.length)) + 2;
+    return `<input class="lac" data-i="${i}" style="width:${Math.max(4, w)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lacuna ${+i + 1}">`; });
+  box.innerHTML = `<div class="qt">✏️ COMPLETE AS LACUNAS</div><div class="q">${md(b.q)}</div><pre class="lacpre">${html}</pre>
+    <div class="row"><button class="pri chk">Conferir</button><button class="ver" hidden>Ver a resposta</button></div><div class="fb" hidden aria-live="polite"></div>`;
+  container.appendChild(box);
+  const ins = [...box.querySelectorAll(".lac")], fb = $(".fb", box);
+  const sucesso = salvar => { ins.forEach(i => i.className = "lac lok"); fb.hidden = false; fb.className = "fb ok";
+    fb.innerHTML = `<b>🎉 Isso mesmo!</b>${b.o ? ` Quando roda, o programa mostra:<pre class="out">${esc(b.o)}</pre>` : ""}`;
+    if (salvar) { P.set(key, { ok: true }); if (aoTerminar) aoTerminar(true); } };
+  $(".chk", box).onclick = () => {
+    const certas = ins.map(i => b.ans[i.dataset.i].some(a => normCod(a) === normCod(i.value)));
+    ins.forEach((i, k) => i.className = "lac " + (certas[k] ? "lok" : "lno"));
+    if (certas.every(Boolean)) return sucesso(!(P.get(key) || {}).ok || !!aoTerminar);
+    tent++; fb.hidden = false; fb.className = "fb no";
+    fb.innerHTML = `<b>💡 Ainda não.</b> ${certas.filter(x => !x).length === 1 ? "Uma lacuna está errada (marcada em vermelho)." : certas.filter(x => !x).length + " lacunas estão erradas (marcadas em vermelho)."}${tent >= 2 ? " Se travou, clique em Ver a resposta." : ""}`;
+    if (tent >= 2) $(".ver", box).hidden = false;
+    if (aoTerminar) aoTerminar(false);
+  };
+  ins.forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") $(".chk", box).click(); }));
+  $(".ver", box).onclick = () => { ins.forEach(i => i.value = b.ans[i.dataset.i][0]); fb.hidden = false; fb.className = "fb"; fb.innerHTML = "Esta é uma resposta possível. Leia com atenção e tente de novo na revisão."; };
+  if ((P.get(key) || {}).ok && !aoTerminar) { ins.forEach(i => i.value = b.ans[i.dataset.i][0]); sucesso(false); }
+}
+
+/* ---------- revisão do dia (repetição espaçada, sistema de caixas de Leitner) ---------- */
+const INTERVALOS = [0, 1, 2, 4, 8, 16, 32];          // dias até a próxima revisão, por caixa (1 a 6)
+const hojeStr = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const somaDias = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return hojeStr(d); };
+function itensRevisaoIndex() {
+  const out = [];
+  for (const m of INDEX) for (const l of m.lessons) {
+    const lo = P.get("L:" + l.id); if (!lo || !lo.ok || !l.rv) continue;
+    const base = hojeStr(new Date(lo.t || Date.now()));
+    for (let k = 0; k < l.rv; k++) { const r = P.get("R:" + l.id + "#" + k); out.push({ m, l, k, due: r ? r.due : somaDias(base, 1), box: r ? r.box : 0 }); }
+  }
+  return out;
+}
+function pendentesHoje() { const h = hojeStr(); return itensRevisaoIndex().filter(x => x.due <= h); }
+async function revisao() {
+  renderNav({ page: "revisao" });
+  const pend = pendentesHoje().sort((a, b) => a.box - b.box || a.due.localeCompare(b.due));
+  const total = itensRevisaoIndex().length;
+  const est = P.get("D:revisao") || {};
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › Revisão do dia</div><h1>🔁 Revisão do dia</h1>
+    <p class="lead">Algumas perguntas rápidas sobre aulas que você já concluiu. Rever um pouco por dia, com intervalos que vão aumentando, faz a matéria ficar na memória por muito mais tempo do que reler tudo de uma vez.</p>
+    <div id="rv"></div>
+    <details class="rvcomo"><summary>Como funciona</summary><p>Cada pergunta fica numa "caixa". Acertou, ela vai para a caixa seguinte e só volta daqui a mais dias (1, 2, 4, 8, 16 e depois 32). Errou, ela volta para a primeira caixa e aparece de novo amanhã. As perguntas entram na revisão um dia depois de você concluir a aula. Você tem <b>${total}</b> perguntas na revisão até agora.${est.seq ? ` Sequência atual: <b>${est.seq} dia${est.seq > 1 ? "s" : ""}</b> seguidos de revisão.` : ""}</p></details>`;
+  const rv = $("#rv");
+  if (!pend.length) { rv.innerHTML = `<div class="howto">${total ? "Tudo em dia por hoje! 🎉 Volte amanhã." : "A revisão começa depois que você concluir as primeiras aulas. Conclua uma aula hoje e volte amanhã."}</div>`; window.scrollTo(0, 0); return; }
+  const fila = pend.slice(0, 10); let i = 0, acertos = 0;
+  const mods = {}; for (const x of fila) if (!mods[x.m.id]) mods[x.m.id] = await getMod(x.m.id);
+  const blocoDe = x => { const L = mods[x.m.id].lessons.find(l => l.id === x.l.id); const elig = L.blocks.map((b, j) => [b, j]).filter(([b]) => ["quiz", "parsons", "lacunas"].includes(b.t)); return elig[x.k]; };
+  function registrar(x, certo) {
+    const box = certo ? Math.min((x.box || 0) + 1, 6) : 1;
+    P.set("R:" + x.l.id + "#" + x.k, { box, due: somaDias(hojeStr(), certo ? INTERVALOS[box] : 1) });
+  }
+  function fim() {
+    const h = hojeStr(), ontem = somaDias(h, -1);
+    const seq = est.ult === h ? est.seq : est.ult === ontem ? (est.seq || 0) + 1 : 1;
+    P.set("D:revisao", { ult: h, seq });
+    rv.innerHTML = `<div class="banner ok">Revisão de hoje concluída: ${acertos} de ${fila.length} certas. ${seq > 1 ? `Sequência: ${seq} dias seguidos. 🔥` : ""}</div>
+      ${pend.length > fila.length ? `<p>Ainda há ${pend.length - fila.length} perguntas pendentes. <button class="pri" id="mais">Revisar mais 10</button></p>` : `<p><a href="#inicio">Voltar ao início</a></p>`}`;
+    const mais = $("#mais"); if (mais) mais.onclick = () => revisao();
+  }
+  function mostrar() {
+    if (i >= fila.length) return fim();
+    const x = fila[i], par = blocoDe(x);
+    rv.innerHTML = `<p class="status">Pergunta ${i + 1} de ${fila.length} · da aula <a href="#${x.l.id}">${esc(x.l.title)}</a></p><div id="rvq"></div><div class="row"><button class="pri" id="prox" hidden>Próxima →</button></div>`;
+    const q = $("#rvq"); let respondeu = false;
+    const terminou = certo => { if (respondeu) return; respondeu = true; if (certo) acertos++; registrar(x, certo); $("#prox").hidden = false; };
+    if (!par) { registrar(x, true); i++; return mostrar(); }
+    const [b, j] = par, chave = (b.t === "quiz" ? "RQ:" : "T:") + x.l.id + ":" + j;
+    if (b.t === "quiz") {
+      q.innerHTML = `<div class="quiz"><div class="qt">🤔 VOCÊ LEMBRA?</div><div class="q">${md(b.q)}</div><div class="opts">${embaralhar(b.choices.map((c, n) => n), chave + hojeStr()).map(n => `<button data-i="${n}">${md(b.choices[n]).replace(/^<p>|<\/p>\s*$/g, "")}</button>`).join("")}</div><div class="fb" hidden></div></div>`;
+      q.querySelectorAll(".opts button").forEach(bt => bt.onclick = () => {
+        if (respondeu) return; const n = +bt.dataset.i, ok = n === b.answer;
+        q.querySelectorAll(".opts button").forEach(o => { const m = +o.dataset.i; o.disabled = true; if (m === b.answer) o.classList.add("right"); else if (m === n) o.classList.add("wrong"); });
+        const fb = $(".fb", q); fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no"); fb.innerHTML = `<b>${ok ? "🎉 Isso mesmo!" : "💡 Não é essa."}</b> ${md(b.explain).replace(/^<p>|<\/p>\s*$/g, "")}`;
+        terminou(ok);
+      });
+    } else (b.t === "parsons" ? parsonsBlock : lacunasBlock)(q, b, chave, certo => { if (certo) terminou(true); else if (!respondeu) { respondeu = true; registrar(x, false); $("#prox").hidden = false; } });
+    $("#prox").onclick = () => { i++; mostrar(); window.scrollTo(0, 0); };
+  }
+  mostrar(); window.scrollTo(0, 0);
+}
+
+/* ---------- quiz ---------- */
+function quizBlock(container, q, key) {
+  const box = document.createElement("div"); box.className = "quiz";
+  box.innerHTML = `<div class="qt">🤔 PERGUNTA RÁPIDA</div><div class="q">${md(q.q)}</div><div class="opts">${embaralhar(q.choices.map((c, i) => i), key).map(i => `<button data-i="${i}">${md(q.choices[i]).replace(/^<p>|<\/p>\s*$/g, "")}</button>`).join("")}</div><div class="fb" hidden></div>`;
+  container.appendChild(box);
+  const fb = $(".fb", box), btns = [...box.querySelectorAll(".opts button")].sort((x, y) => x.dataset.i - y.dataset.i);
+  const show = (i, save) => {
+    btns.forEach((b, j) => { b.className = j === q.answer ? (i === null ? "" : "right") : (j === i ? "wrong" : ""); });
+    const ok = i === q.answer; fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = `<b>${ok ? "🎉 Isso mesmo!" : "💡 Não é essa."}</b> ${md(q.explain).replace(/^<p>|<\/p>\s*$/g, "")}`;
+    if (save) P.set(key, { ok, a: i });
+  };
+  btns.forEach(b => b.onclick = () => show(+b.dataset.i, true));
+  const prev = P.get(key); if (prev && prev.a !== undefined) show(prev.a, false);
+}
+
+/* ---------- blocos de aula ---------- */
+function renderBlocks(container, blocks, nsKey, qkeyBase) {
+  let qi = 0, bi = -1; NSKEY = nsKey || "geral";
+  for (const b of blocks) {
+    bi++;
+    if (b.t === "md") { const d = document.createElement("div"); d.innerHTML = md(b.v); container.appendChild(d); }
+    else if (b.t === "pre") { const p = document.createElement("pre"); p.textContent = b.v; container.appendChild(p); }
+    else if (b.t === "code") codeCell(container, b.v, b, false);
+    else if (b.t === "lab") labBlock(container, b.cfg);
+    else if (b.t === "demo") demoBlock(container, b.cfg);
+    else if (b.t === "agentlab") agentLab(container, b.cfg);
+    else if (b.t === "colab") codeCell(container, b.v, null, true);
+    else if (b.t === "quiz") quizBlock(container, b, qkeyBase + ":" + (qi++));
+    else if (b.t === "parsons") parsonsBlock(container, b, "T:" + nsKey + ":" + bi);
+    else if (b.t === "lacunas") lacunasBlock(container, b, "T:" + nsKey + ":" + bi);
+    else if (b.t === "refs") { const d = document.createElement("section"); d.className = "refs lrefs";
+      d.innerHTML = `<h3>📚 Referências desta aula</h3>` + b.items.map(r => `<a class="ref" href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.t)} ↗</b><small>${esc(r.d)}</small></a>`).join("");
+      container.appendChild(d); }
+  }
+}
+
+/* ---------- laboratórios com IA ---------- */
+const NO_AI = "O laboratório precisa da IA do Claude, que só funciona quando a página é aberta no claude.ai com uma conta conectada. Se não estiver disponível, copie o prompt e teste em qualquer chatbot.";
+function aiError(e) { return e && e.code === "rate_limited" ? "Limite de uso da IA atingido por agora. Tente mais tarde." : e && e.code === "not_granted" ? "O uso da IA não foi autorizado nesta página." : "Não foi possível falar com a IA agora."; }
+function montarPrompt(sys, usr) { return sys && sys.trim() ? `Siga rigorosamente estas instruções:\n${sys.trim()}\n\n---\n\n${usr}` : usr; }
+function labBlock(container, cfg) {
+  const box = document.createElement("div"); box.className = "lab";
+  box.innerHTML = `<div class="lh">LABORATÓRIO · ${esc(cfg.titulo || "converse com uma IA de verdade")}</div><div class="lb">${cfg.dica ? `<p style="margin-top:0">${esc(cfg.dica)}</p>` : ""}
+    ${cfg.semSistema ? "" : `<label>Instruções (o "prompt de sistema"; opcional)</label><textarea class="sys" spellcheck="false"></textarea>`}
+    <label>Mensagem</label><textarea class="usr"></textarea>
+    <div class="row"><button class="pri go">Enviar para a IA</button><span class="status st"></span></div><div class="ai" hidden></div></div>`;
+  container.appendChild(box);
+  const sys = $(".sys", box), usr = $(".usr", box), out = $(".ai", box), st = $(".st", box);
+  if (sys) sys.value = cfg.sistema || ""; usr.value = cfg.mensagem || "";
+  $(".go", box).onclick = async () => {
+    const s = await getSample(); out.hidden = false;
+    if (!s) { out.textContent = NO_AI; return; }
+    $(".go", box).disabled = true; out.textContent = "Pensando…";
+    try { const r = await s(montarPrompt(sys && sys.value, usr.value), { onText: ({ text }) => { out.textContent = text; } }); out.textContent = r.text; }
+    catch (e) { out.textContent = aiError(e); }
+    $(".go", box).disabled = false;
+  };
+}
+function calcular(expr) {
+  const t = String(expr).replace(/,/g, ".").match(/\d+(?:\.\d+)?|[-+*/()%^]/g) || []; let i = 0;
+  const num = () => { const x = t[i++]; if (x === "(") { const v = soma(); i++; return v; } if (x === "-") return -num(); const v = parseFloat(x); if (isNaN(v)) throw new Error("expressão inválida"); return v; };
+  const pot = () => { let v = num(); while (t[i] === "^") { i++; v = Math.pow(v, num()); } return v; };
+  const mult = () => { let v = pot(); while (t[i] === "*" || t[i] === "/" || t[i] === "%") { const o = t[i++], w = pot(); v = o === "*" ? v * w : o === "/" ? v / w : v * w / 100; } return v; };
+  const soma = () => { let v = mult(); while (t[i] === "+" || t[i] === "-") { const o = t[i++], w = mult(); v = o === "+" ? v + w : v - w; } return v; };
+  const r = soma(); if (i < t.length) throw new Error("expressão inválida"); return Math.round(r * 1e6) / 1e6;
+}
+const LOJA = { estoque: { "notebook": { qtd: 4, preco: 3899.9 }, "mouse": { qtd: 52, preco: 79.9 }, "teclado": { qtd: 0, preco: 189.0 }, "monitor": { qtd: 7, preco: 1149.0 }, "headset": { qtd: 15, preco: 249.9 } },
+  politicas: { "troca": "Trocas em até 7 dias corridos após o recebimento, com nota fiscal e produto sem uso.", "frete": "Frete grátis acima de R$ 299. Abaixo disso, R$ 24,90 para todo o Brasil.", "garantia": "Garantia de 12 meses do fabricante. Defeitos devem ser comunicados pelo e-mail suporte@loja-exemplo.com." },
+  moedas: { "dolar": 5.0, "euro": 5.5 } };
+function agentLab(container, cfg) {
+  const box = document.createElement("div"); box.className = "lab";
+  box.innerHTML = `<div class="lh">LABORATÓRIO DE AGENTE · a IA pode usar ferramentas da "Loja Exemplo" (dados fictícios)</div><div class="lb">
+    <p style="margin-top:0">Ferramentas disponíveis para a IA: <code>calculadora</code>, <code>consultar_estoque</code>, <code>buscar_politica</code> e <code>converter_moeda</code>. Escreva um pedido e veja, no registro, cada ferramenta que o agente decide chamar.</p>
+    <label>Pedido</label><textarea class="usr"></textarea>
+    <div class="row"><button class="pri go">Executar agente</button></div><ul class="log"></ul><div class="ai" hidden></div></div>`;
+  container.appendChild(box);
+  const usr = $(".usr", box), log = $(".log", box), out = $(".ai", box);
+  usr.value = cfg.mensagem || "";
+  const reg = (txt) => { const li = document.createElement("li"); li.textContent = txt; log.appendChild(li); };
+  const tools = [
+    { name: "calculadora", description: "Calcula uma expressão aritmética com + - * / ^ e parênteses. Use para qualquer conta.", inputSchema: { type: "object", properties: { expressao: { type: "string" } }, required: ["expressao"] },
+      execute: (a) => { const r = calcular(a.expressao); reg(`🔧 calculadora("${a.expressao}") → ${r}`); return { resultado: r }; } },
+    { name: "consultar_estoque", description: "Consulta quantidade em estoque e preço (R$) de um produto da Loja Exemplo. Produtos: notebook, mouse, teclado, monitor, headset.", inputSchema: { type: "object", properties: { produto: { type: "string" } }, required: ["produto"] },
+      execute: (a) => { const p = LOJA.estoque[String(a.produto).toLowerCase().trim()]; reg(`🔧 consultar_estoque("${a.produto}") → ${p ? JSON.stringify(p) : "não encontrado"}`); if (!p) throw new Error("produto não encontrado"); return p; } },
+    { name: "buscar_politica", description: "Busca a política da loja sobre um tema: troca, frete ou garantia.", inputSchema: { type: "object", properties: { tema: { type: "string" } }, required: ["tema"] },
+      execute: (a) => { const k = Object.keys(LOJA.politicas).find(x => String(a.tema).toLowerCase().includes(x)); reg(`🔧 buscar_politica("${a.tema}") → ${k ? "encontrada" : "não encontrada"}`); if (!k) throw new Error("tema não encontrado"); return { texto: LOJA.politicas[k] }; } },
+    { name: "converter_moeda", description: "Converte um valor em reais para dólar ou euro, com a cotação fictícia da loja.", inputSchema: { type: "object", properties: { valor_reais: { type: "number" }, moeda: { type: "string", enum: ["dolar", "euro"] } }, required: ["valor_reais", "moeda"] },
+      execute: (a) => { const c = LOJA.moedas[a.moeda]; const r = Math.round(a.valor_reais / c * 100) / 100; reg(`🔧 converter_moeda(${a.valor_reais}, "${a.moeda}") → ${r}`); return { convertido: r, cotacao: c }; } },
+  ];
+  $(".go", box).onclick = async () => {
+    const s = await getSample(); out.hidden = false; log.innerHTML = "";
+    if (!s) { out.textContent = NO_AI; return; }
+    $(".go", box).disabled = true; out.textContent = "O agente está trabalhando…";
+    const instr = "Você é o assistente de atendimento da Loja Exemplo (fictícia). Use as ferramentas para obter dados e fazer contas; não invente preços, estoques ou políticas. Responda em português, de forma curta e clara.\n\nPedido do cliente: ";
+    try { const r = await s(instr + usr.value, { tools, onText: ({ text }) => { out.textContent = text; } }); out.textContent = r.text; reg("✔ resposta final entregue"); }
+    catch (e) { out.textContent = aiError(e); }
+    $(".go", box).disabled = false;
+  };
+}
+function extrairJSON(txt) {
+  let t = String(txt).trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+  try { return JSON.parse(t); } catch (e) {}
+  const m = t.match(/\{[\s\S]*\}/); if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
+  return undefined;
+}
+function checarSaida(saida, c, idx) {
+  const falhas = [];
+  const low = String(saida).toLowerCase();
+  if (c.json_keys || c.expect || c.allowed) {
+    const j = extrairJSON(saida);
+    if (j === undefined || typeof j !== "object" || Array.isArray(j)) falhas.push("a resposta não é um objeto JSON válido");
+    else {
+      for (const k of c.json_keys || []) if (!(k in j)) falhas.push(`faltou o campo "${k}"`);
+      for (const [k, vals] of Object.entries(c.allowed || {})) if (k in j && !vals.map(v => String(v).toLowerCase()).includes(String(j[k]).toLowerCase())) falhas.push(`"${k}" deveria ser um destes: ${vals.join(", ")} (veio "${j[k]}")`);
+      const exp = c.expect && c.expect[idx];
+      for (const [k, v] of Object.entries(exp || {})) if (k in j && String(j[k]).toLowerCase() !== String(v).toLowerCase()) falhas.push(`"${k}" deveria ser "${v}" (veio "${j[k]}")`);
+      if (c.extra_keys === false) for (const k of Object.keys(j)) if (!(c.json_keys || []).includes(k)) falhas.push(`campo a mais: "${k}"`);
+    }
+  }
+  if (c.max_words) { const n = String(saida).trim().split(/\s+/).length; if (n > c.max_words) falhas.push(`tem ${n} palavras; o máximo é ${c.max_words}`); }
+  for (const w of c.must_include || []) if (!low.includes(w.toLowerCase())) falhas.push(`deveria conter "${w}"`);
+  for (const w of c.must_not_include || []) if (low.includes(w.toLowerCase())) falhas.push(`não deveria conter "${w}"`);
+  if (c.regex && !(new RegExp(c.regex, "i")).test(saida)) falhas.push("o formato não é o pedido");
+  return falhas;
+}
+
+/* ---------- dados ---------- */
+async function getMod(id) {
+  if (MODS[id]) return MODS[id];
+  const r = await fetch(CPATH(id + ".json")); MODS[id] = await r.json(); return MODS[id];
+}
+function modStats(m) {
+  const items = m.lessons.map(l => "L:" + l.id).concat(m.exercises.map(e => "E:" + e.id));
+  const done = items.filter(k => (P.get(k) || {}).ok).length;
+  return { done, total: items.length, pct: items.length ? Math.round(100 * done / items.length) : 0 };
+}
+const CORE = () => INDEX.filter(m => !m.opcional);   // módulos obrigatórios (o 14 é opcional)
+function updateTotals() {
+  if (!INDEX.length) return;
+  let d = 0, t = 0; for (const m of CORE()) { const s = modStats(m); d += s.done; t += s.total; }
+  const pct = t ? Math.round(100 * d / t) : 0;
+  $("#pbar").style.width = pct + "%"; $("#ptxt").textContent = pct + "% concluído"; $("#xp").textContent = "⭐ " + xpTotal() + " XP";
+}
+
+/* ---------- diversão: módulos com cor e ícone, XP, confete ---------- */
+const MODFX = { "00": ["🧭", "#3b8cff"], "01": ["🐍", "#12a150"], "02": ["🧩", "#0ea5a5"], "03": ["🧠", "#d63384"], "04": ["🗺️", "#e8590c"], "05": ["📊", "#2f6fe0"], "06": ["📐", "#7c4dff"], "07": ["🌳", "#2b9348"], "08": ["🕸️", "#c2389b"], "09": ["👁️", "#0b7fa8"], "10": ["🎮", "#e03131"], "11": ["💬", "#6d3cf0"], "12": ["🤖", "#d9480f"], "13": ["⚖️", "#5c6b7a"], "14": ["🚀", "#e6a100"] };
+const fx = num => MODFX[num] || ["📘", "var(--acc)"];
+const XPV = { L: 10, Q: 5, E: 25, T: 10 };
+function xpTotal() { let x = 0; for (const [k, v] of Object.entries(P.d)) if (v && v.ok && XPV[k[0]]) x += XPV[k[0]]; return x; }
+function toast(t) {
+  let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1800);
+}
+function confete(n) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
+  const cores = ["#6d3cf0", "#ffc933", "#12a150", "#e8590c", "#3b8cff", "#d63384"];
+  for (let i = 0; i < (n || 60); i++) {
+    const c = document.createElement("i"); c.className = "confete"; c.style.background = cores[i % cores.length];
+    c.style.left = (innerWidth / 2) + "px"; c.style.top = (innerHeight * 0.55) + "px"; document.body.appendChild(c);
+    const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 260;
+    c.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 120}px) rotate(${Math.random() * 720}deg)`, opacity: 1, offset: .7 }, { transform: `translate(${Math.cos(a) * d * 1.1}px,${Math.sin(a) * d + 160}px) rotate(${Math.random() * 900}deg)`, opacity: 0 }], { duration: 1300 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => c.remove();
+  }
+}
+function premiar(k) {
+  const pts = XPV[k[0]]; if (!pts) return;
+  if (k[0] === "E") { toast("🎉 Exercício resolvido! +" + pts + " XP"); confete(70); }
+  else if (k[0] === "Q") toast("✨ Acertou! +" + pts + " XP");
+  else if (k[0] === "T") toast("🧩 Mandou bem! +" + pts + " XP");
+  else if (k[0] === "L") toast("✅ Aula concluída! +" + pts + " XP");
+  const m = INDEX.find(m => k.includes(m.id + "-")); if (m && modStats(m).pct === 100) setTimeout(() => { toast("🏆 Módulo " + m.num + " completo! Mandou bem!"); confete(120); }, 1900);
+}
+
+/* ---------- Etapa 1: demo, glossário, busca, certificado, novidades ---------- */
+const MODREFS = {
+  "00": [["Curso em Vídeo: Python (Gustavo Guanabara)", "https://www.youtube.com/c/CursoemV%C3%ADdeo", "Videoaulas em português, para quem gosta de aprender assistindo."]],
+  "01": [["Curso em Vídeo: Python, Mundo 1", "https://www.youtube.com/c/CursoemV%C3%ADdeo", "Em português. Bom para rever variáveis, entrada de dados e condições, com muitos desafios extras."], ["Kaggle Learn: Python", "https://www.kaggle.com/learn", "Micro-curso em inglês com exercícios corrigidos no navegador."]],
+  "02": [["Curso em Vídeo: Python, Mundos 2 e 3", "https://www.youtube.com/c/CursoemV%C3%ADdeo", "Em português. Repetições, listas, dicionários e funções, com mais de 100 desafios."], ["Kaggle Learn: Python", "https://www.kaggle.com/learn", "Em inglês: listas, laços e dicionários com exercícios corrigidos."]],
+  "03": [["Elements of AI", "https://www.elementsofai.com/", "Curso gratuito da Universidade de Helsinque sobre o que é IA, sem programar."], ["CS50 AI (Harvard)", "https://cs50.harvard.edu/ai", "Aulas em vídeo, em inglês, sobre os fundamentos de IA com Python."]],
+  "04": [["CS50 AI (Harvard): aula de busca", "https://cs50.harvard.edu/ai", "Em inglês. A primeira aula cobre BFS, DFS, A* e minimax, com os mesmos conceitos deste módulo."]],
+  "05": [["Kaggle Learn: Pandas e Data Visualization", "https://www.kaggle.com/learn", "Em inglês, com dados reais e exercícios corrigidos."]],
+  "06": [["3Blue1Brown: série de redes neurais", "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi", "Animações em inglês (ative a legenda em português) sobre gradiente descendente e derivadas em redes."], ["Google Machine Learning Crash Course", "https://developers.google.com/machine-learning/crash-course", "Visualizações interativas de regressão linear e gradiente descendente."]],
+  "07": [["Google Machine Learning Crash Course", "https://developers.google.com/machine-learning/crash-course", "Em inglês: classificação, limiar, precisão e recall com exercícios interativos."], ["Kaggle Learn: Intro to Machine Learning", "https://www.kaggle.com/learn", "Árvores e florestas com dados reais."]],
+  "08": [["3Blue1Brown: série de redes neurais", "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi", "A explicação visual mais conhecida de neurônios, gradiente e backpropagation."], ["Andrej Karpathy: Neural Networks, Zero to Hero", "https://karpathy.ai/zero-to-hero.html", "Em inglês. Constrói o micrograd ao vivo e vai até um GPT."], ["TensorFlow Playground", "https://playground.tensorflow.org", "Rede neural para treinar no navegador, mexendo em camadas e neurônios."]],
+  "09": [["CNN Explainer", "https://poloclub.github.io/cnn-explainer", "Mostra, de forma interativa, o que cada camada de uma CNN faz com uma imagem."], ["MIT 6.S191: Introduction to Deep Learning", "https://introtodeeplearning.com", "Aulas do MIT em inglês, com laboratórios no Colaboratory."], ["fast.ai: Practical Deep Learning", "https://course.fast.ai/", "Curso em inglês que treina classificadores de imagem desde a primeira aula."]],
+  "10": [["MIT 6.S191: aula de reforço", "https://introtodeeplearning.com", "Em inglês: aprendizado por reforço profundo, com exemplos de jogos e robótica."]],
+  "11": [["3Blue1Brown: atenção nos Transformers", "https://www.3blue1brown.com/lessons/attention", "A versão em texto e em vídeo da explicação visual de query, key e value."], ["Transformer Explainer", "https://poloclub.github.io/transformer-explainer/", "Um GPT-2 rodando no navegador: digite um texto e veja cada etapa até a previsão."], ["Andrej Karpathy: Zero to Hero", "https://karpathy.ai/zero-to-hero.html", "As últimas aulas constroem um GPT do zero."]],
+  "12": [["Anthropic: Prompt Engineering Interactive Tutorial", "https://github.com/anthropics/prompt-eng-interactive-tutorial", "Em inglês: um exercício por técnica de prompt."], ["Hugging Face: AI Agents Course", "https://huggingface.co/learn/agents-course", "Curso gratuito em inglês sobre agentes, com modelos abertos."]],
+  "14": [["PyTorch: Learn the Basics", "https://docs.pytorch.org/tutorials/beginner/basics/intro.html", "Em inglês: o tutorial oficial, do tensor ao modelo salvo."], ["Hugging Face LLM Course", "https://huggingface.co/learn/llm-course", "Curso gratuito sobre Transformers, ajuste fino e uso de modelos abertos."]],
+  "13": [["Google Machine Learning Crash Course: Fairness", "https://developers.google.com/machine-learning/crash-course", "Módulos sobre equidade e IA responsável, com exercícios."], ["Hugging Face Learn", "https://huggingface.co/learn/agents-course", "Para continuar depois do curso, com modelos abertos."], ["Dive into Deep Learning", "https://d2l.ai/", "Livro interativo e gratuito para aprofundar a teoria com código."]],
+};
+const NOVIDADES = [
+  ["20/12/2026", "Novidades grandes: 🔁 Revisão do dia (perguntas que voltam em intervalos crescentes para fixar a matéria); exercícios de montar código e completar lacunas; uma pergunta de revisão em todas as aulas; Aula 5.10 com dados reais (pinguins da Antártida, domínio público); Módulo 14 opcional e avançado (PyTorch, mini-GPT, LoRA, modelos abertos e MCP); leituras em português no fim de cada módulo; e, na versão do GitHub Pages, o botão ▶ Rodar aqui para executar o código no navegador. O certificado virou Registro de estudo pessoal, sem validade legal."],
+  ["19/12/2026", "Revisão completa: cada aula ganhou uma lista de referências com links (documentação oficial, artigos e cursos gratuitos). Exemplos, conjuntos de dados e exercícios foram reescritos com material próprio do curso, como as plantas da horta que substituíram os exames de sangue."],
+  ["17/12/2026", "O antigo Módulo 14 (projeto final) saiu: o curso é de estudo individual, sem entrega de projeto."],
+  ["16/12/2026", "Notebooks prontos no GitHub: cada aula com código e cada exercício ganhou um botão para abrir o notebook direto no Colaboratory. Os dados das aulas também ficam lá."],
+  ["16/12/2026", "Primeira aula nova no Módulo 00: uma rede neural que aprende na própria página. Tempo estimado e roteiro no topo de cada aula. Glossário com 95 termos, busca no curso inteiro, certificado de conclusão e esta página de novidades. Cada módulo ganhou \"Para ir além\" com as melhores videoaulas e materiais gratuitos sobre o tema. O Módulo 08 ganhou a seção \"A ideia do micrograd\"."],
+  ["16/12/2026", "Visual novo com cores e ícones por módulo, pontos de experiência (XP) e comemoração ao resolver exercícios. Revisão de texto de todos os módulos."],
+  ["16/12/2026", "O código passou a rodar no Google Colaboratory, com correção automática e código de conclusão."]
+];
+const semAcento = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let GLOSS = null;
+async function getGloss() { if (!GLOSS) { try { GLOSS = await (await fetch(CPATH("glossario.json"))).json(); } catch (e) { GLOSS = []; } } return GLOSS; }
+const modLink = id => { const m = INDEX.find(x => x.id === id); return m ? `<a href="#${m.id}" style="--mc:${fx(m.num)[1]}" class="modtag">${fx(m.num)[0]} Módulo ${esc(m.num)}</a>` : ""; };
+
+async function glossario() {
+  renderNav({ page: "glossario" });
+  const G = (await getGloss()).slice().sort((a, b) => a.t.localeCompare(b.t, "pt"));
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › Glossário</div><h1>📖 Glossário</h1>
+    <p class="lead">${G.length} termos do curso explicados em uma ou duas frases. Clique no módulo para ver onde o assunto é ensinado.</p>
+    <input id="gq" class="busca" placeholder="Filtrar termos (ex.: overfitting, token, gradiente)" autocomplete="off"><div id="gl"></div>`;
+  const draw = () => {
+    const q = semAcento($("#gq").value.trim());
+    const itens = G.filter(g => !q || semAcento(g.t + " " + g.d).includes(q));
+    let letra = "", html = "";
+    for (const g of itens) { const l = semAcento(g.t)[0].toUpperCase(); if (l !== letra) { letra = l; html += `<h2 class="letra">${letra}</h2>`; } html += `<div class="gterm"><b>${esc(g.t)}</b> ${modLink(g.m)}<p>${esc(g.d)}</p></div>`; }
+    $("#gl").innerHTML = html || `<p class="status">Nenhum termo encontrado. Tente a <a href="#buscar">busca no curso inteiro</a>.</p>`;
+  };
+  $("#gq").addEventListener("input", draw); draw(); window.scrollTo(0, 0);
+}
+
+let SEARCH = null;
+async function searchIndex() {
+  if (SEARCH) return SEARCH;
+  const mods = await Promise.all(INDEX.map(m => getMod(m.id)));
+  SEARCH = [];
+  for (const m of mods) {
+    m.lessons.forEach((l, i) => {
+      const txt = l.blocks.map(b => b.t === "md" ? b.v : b.t === "quiz" ? b.q : "").join("\n").replace(/[#*`>|_\[\]()]/g, " ").replace(/\s+/g, " ");
+      SEARCH.push({ href: "#" + l.id, mod: m, title: l.title, txt, kind: "aula" });
+    });
+    for (const e of m.exercises) SEARCH.push({ href: "#" + m.id + "-ex", mod: m, title: "Exercício " + e.num + ": " + e.title, txt: e.prompt.replace(/[#*`>|_]/g, " ").replace(/\s+/g, " "), kind: "exercício" });
+  }
+  return SEARCH;
+}
+async function buscar() {
+  renderNav({ page: "buscar" });
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › Buscar</div><h1>🔎 Buscar no curso</h1>
+    <input id="bq" class="busca" placeholder="Digite um assunto: dicionário, overfitting, RAG, LGPD…" autocomplete="off"><div id="br"><p class="status">Digite pelo menos 3 letras.</p></div>`;
+  const q0 = new URLSearchParams(location.hash.split("?")[1] || "").get("q"); if (q0) $("#bq").value = q0;
+  let t;
+  const run = async () => {
+    const raw = $("#bq").value.trim(), q = semAcento(raw), out = $("#br");
+    if (q.length < 3) { out.innerHTML = `<p class="status">Digite pelo menos 3 letras.</p>`; return; }
+    out.innerHTML = `<p class="status">Procurando…</p>`;
+    const [idx, G] = await Promise.all([searchIndex(), getGloss()]);
+    const gs = G.filter(g => semAcento(g.t).includes(q)).slice(0, 4);
+    const hits = [];
+    for (const it of idx) {
+      const ti = semAcento(it.title).includes(q), pos = semAcento(it.txt).indexOf(q);
+      if (!ti && pos < 0) continue;
+      const a = Math.max(0, pos - 70), trecho = pos < 0 ? it.txt.slice(0, 150) : (a ? "…" : "") + it.txt.slice(a, pos + q.length + 90) + "…";
+      hits.push({ it, score: (ti ? 10 : 0) + (it.kind === "aula" ? 1 : 0), trecho });
+    }
+    hits.sort((x, y) => y.score - x.score);
+    const marca = s => { const n = semAcento(s), i = n.indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + q.length)) + "</mark>" + esc(s.slice(i + q.length)); };
+    out.innerHTML = (gs.length ? `<div class="gbox">${gs.map(g => `<div><b>📖 ${esc(g.t)}:</b> ${esc(g.d)} ${modLink(g.m)}</div>`).join("")}</div>` : "") +
+      `<p class="status">${hits.length} resultado(s)${hits.length > 40 ? ", mostrando os 40 primeiros" : ""}</p>` +
+      hits.slice(0, 40).map(h => `<a class="hit" href="${h.it.href}" style="--mc:${fx(h.it.mod.num)[1]}"><span class="hk">${fx(h.it.mod.num)[0]} Módulo ${esc(h.it.mod.num)} · ${h.it.kind}</span><b>${marca(h.it.title)}</b><small>${marca(h.trecho)}</small></a>`).join("");
+  };
+  $("#bq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 250); });
+  $("#bq").focus(); if (q0) run(); window.scrollTo(0, 0);
+}
+
+function horasTotais() { return CORE().reduce((a, m) => a + (parseInt(m.hours) || 0), 0); }
+function certificado() {
+  renderNav({ page: "certificado" });
+  let d = 0, t = 0, ultima = 0;
+  const mods = CORE().map(m => { const s = modStats(m); d += s.done; t += s.total; return { m, s }; });
+  const extras = INDEX.filter(m => m.opcional && modStats(m).pct === 100);
+  for (const v of Object.values(P.d)) if (v && v.ok && v.t > ultima) ultima = v.t;
+  const pct = t ? Math.round(100 * d / t) : 0, nome = (P.get("N:nome") || {}).v || "";
+  const completo = pct === 100;
+  const dataTxt = new Date(ultima || Date.now()).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+  main.innerHTML = `<div class="bc noprint"><a href="#inicio">Início</a> › Registro de estudo</div><h1 class="noprint">🎓 Registro de estudo pessoal</h1>
+    <div class="noprint"><p class="lead">Cada módulo concluído vira um selo. Quando todos estiverem completos, você pode imprimir ou salvar em PDF um registro pessoal dos seus estudos.</p>
+    <div class="howto"><b>Importante:</b> este curso é pessoal e de autoestudo. O registro é gerado por você mesmo a partir do progresso marcado no seu navegador, não foi emitido por uma instituição de ensino e não houve avaliação supervisionada. Por isso ele <b>não é um certificado e não tem validade legal nem acadêmica</b>.</div>
+    <div class="selos">${mods.map(({ m, s }) => `<a href="#${m.id}" class="selo ${s.pct === 100 ? "on" : ""}" style="--mc:${fx(m.num)[1]}" title="${esc(m.title)}: ${s.pct}%"><span>${fx(m.num)[0]}</span><b>${esc(m.num)}</b><i style="width:${s.pct}%"></i></a>`).join("")}</div>
+    <p><b>${pct}%</b> do curso concluído (${d} de ${t} itens).</p>
+    <label class="nomelbl">Nome que vai no registro <input id="nome" value="${esc(nome)}" placeholder="Seu nome completo" autocomplete="name"></label>
+    ${completo ? `<div class="row"><button class="pri" id="imp">🖨️ Imprimir ou salvar em PDF</button></div>` : `<div class="howto">Faltam ${t - d} itens (aulas e exercícios). Continue de onde parou: <a href="#${(CORE().find(m => modStats(m).pct < 100) || INDEX[0]).id}">próximo módulo</a>.</div>`}</div>
+    <div class="cert ${completo ? "" : "rascunho"}">
+      <div class="cselo">🎓</div><div class="ctit">Registro de estudo pessoal</div>
+      <p>Este registro mostra que</p><div class="cnome" id="cnome">${esc(nome || "Seu nome aqui")}</div>
+      <p>marcou como concluídas todas as aulas e exercícios do curso de autoestudo <b>Inteligência Artificial do zero ao avançado</b>, com ${CORE().length} módulos, ${CORE().reduce((a, m) => a + m.lessons.length, 0)} aulas e ${CORE().reduce((a, m) => a + m.exercises.length, 0)} exercícios corrigidos automaticamente, numa carga estimada de ${horasTotais()} horas.${extras.length ? ` Também concluiu o módulo opcional <b>${extras.map(m => esc(m.title)).join(", ")}</b>.` : ""}</p>
+      <div class="cmods">${CORE().concat(extras).map(m => `<span>${fx(m.num)[0]} ${esc(m.title)}</span>`).join("")}</div>
+      <p class="cdata">${completo ? "Concluído em " + dataTxt : "Prévia: o registro é liberado ao concluir todos os módulos"}</p>
+      <p class="caviso">Documento gerado pela própria pessoa a partir do seu progresso. Não é certificado nem diploma, não foi emitido por instituição de ensino e não tem validade legal ou acadêmica.</p>
+    </div>`;
+  $("#nome").addEventListener("input", e => { $("#cnome").textContent = e.target.value || "Seu nome aqui"; clearTimeout(e.target._t); e.target._t = setTimeout(() => P.set("N:nome", { v: e.target.value.trim() }), 600); });
+  if ($("#imp")) $("#imp").onclick = () => window.print();
+  window.scrollTo(0, 0);
+}
+
+function meuProgresso() {
+  renderNav({ page: "progresso" });
+  const n = Object.keys(P.d).length;
+  const onde = PY_LOCAL ? "fica guardado <b>só neste navegador</b>, neste aparelho. Ninguém mais tem acesso a ele." : "fica guardado neste navegador e também na sua conta do Claude, para você continuar de outro aparelho entrando com a mesma conta.";
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › Meu progresso</div><h1>💾 Meu progresso</h1>
+    <p class="lead">O seu progresso (aulas concluídas, respostas, códigos dos exercícios, XP e o nome do registro de estudo) ${onde}</p>
+    <div class="howto">Vai trocar de computador, de navegador ou limpar os dados do navegador? Baixe o arquivo do seu progresso e carregue no outro lugar. O arquivo é só seu: guarde-o como guardaria qualquer documento pessoal.</div>
+    <p><b>${n}</b> itens registrados até agora.</p>
+    <div class="row"><button class="pri" id="baixar">⬇️ Baixar meu progresso</button>
+    <label class="btnlike" for="carregar">⬆️ Carregar um arquivo de progresso</label><input type="file" id="carregar" accept=".json,application/json" hidden></div>
+    <p class="status" id="pstat" aria-live="polite"></p>
+    <details style="margin-top:28px"><summary>Apagar tudo e começar do zero</summary>
+    <p>Isso apaga o progresso deste navegador${PY_LOCAL ? "" : " (o que estiver na sua conta do Claude continua lá)"}. Baixe uma cópia antes, se quiser guardar.</p>
+    <button id="apagar">Apagar meu progresso deste navegador</button></details>`;
+  $("#baixar").onclick = async () => {
+    const texto = JSON.stringify({ curso: "ia-do-zero", versao: 1, salvo_em: new Date().toISOString(), progresso: P.d }, null, 1);
+    const nomeArq = "progresso-ia-do-zero-" + new Date().toISOString().slice(0, 10) + ".json";
+    let dl = null;
+    try { if (window.claude && window.claude.use) dl = await window.claude.use("downloads"); } catch (e) { dl = null; }
+    if (dl) {
+      try { await dl.save({ filename: nomeArq, data: texto }); $("#pstat").textContent = "Arquivo salvo. Guarde-o para carregar em outro navegador."; }
+      catch (e) { const c = e && e.code; $("#pstat").textContent = c === "declined" ? "Você cancelou o download. Clique de novo quando quiser." : c === "host_unavailable" ? "Este aplicativo não consegue salvar arquivos. Abra o curso num navegador ou computador para baixar." : c === "rate_limited" ? "Já há um pedido de download aberto. Espere um pouco e tente de novo." : "Não foi possível salvar o arquivo aqui."; }
+      return;
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
+    a.download = nomeArq; document.body.appendChild(a); a.click(); a.remove();
+    $("#pstat").textContent = "Arquivo baixado. Ele fica na pasta de downloads do seu navegador.";
+  };
+  $("#carregar").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (!j || j.curso !== "ia-do-zero" || typeof j.progresso !== "object") throw new Error("formato");
+      let novos = 0;
+      for (const [k, v] of Object.entries(j.progresso)) {
+        if (!v || typeof v !== "object") continue;
+        const cur = P.d[k];
+        if (!cur || (v.t || 0) > (cur.t || 0)) { P.d[k] = v; novos++; if (P.col) try { P.db.doc(P.col + "/" + k.replace(/[^A-Za-z0-9_-]/g, "_")).set({ k, v }).catch(() => {}); } catch (e2) {} }
+      }
+      P.saveLocal(); updateTotals();
+      $("#pstat").textContent = `Pronto: ${novos} itens atualizados. Quando o mesmo item existia nos dois lugares, ficou o mais recente.`;
+    } catch (err) { $("#pstat").textContent = "Esse arquivo não parece ser um progresso deste curso. Confira se escolheu o arquivo certo."; }
+    e.target.value = "";
+  };
+  $("#apagar").onclick = () => { if (confirm("Apagar todo o progresso deste navegador? Isso não pode ser desfeito.")) { P.d = {}; P.saveLocal(); updateTotals(); meuProgresso(); } };
+  window.scrollTo(0, 0);
+}
+
+function novidades() {
+  renderNav({ page: "novidades" });
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › Novidades</div><h1>🆕 O que mudou no curso</h1>
+    <p class="lead">O curso é revisado com frequência. Aqui ficam as mudanças, da mais recente para a mais antiga.</p>
+    ${NOVIDADES.map(([d, t]) => `<div class="novi"><span class="mono">${esc(d)}</span><p>${esc(t)}</p></div>`).join("")}`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- demo: rede neural que aprende na página ---------- */
+function demoBlock(container, cfg) {
+  const box = document.createElement("div"); box.className = "demo";
+  box.innerHTML = `<div class="dh">🧪 LABORATÓRIO · UMA REDE NEURAL APRENDENDO AQUI NA PÁGINA</div>
+    <div class="dbody"><canvas width="480" height="320" aria-label="Quadro com pontos azuis e laranja; o fundo mostra o palpite da rede"></canvas>
+    <div class="dside"><div class="dlab">Cor do ponto ao clicar no quadro:</div><div class="dcor" role="group" aria-label="Cor do próximo ponto"><button class="c0 on" data-c="0">🔵 Azul</button><button class="c1" data-c="1">🟠 Laranja</button></div>
+    <button class="ex">✨ Exemplo pronto</button><button class="pri go">▶ Treinar</button><button class="rs">↺ Reiniciar a rede</button><button class="cl">🧹 Limpar pontos</button>
+    <div class="dstat" aria-live="polite">Clique no quadro para marcar pontos, ou use o Exemplo pronto.</div></div></div>`;
+  container.appendChild(box);
+  const cv = $("canvas", box), ctx = cv.getContext("2d"), st = $(".dstat", box), go = $(".go", box);
+  const H = 10; let pts = [], cor = 0, rodando = false, epoca = 0, W1, b1, W2, b2, M;
+  const rnd = (() => { let s = 7; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  function init() { W1 = Array.from({ length: H }, () => [gauss(), gauss()]); b1 = Array(H).fill(0); W2 = Array.from({ length: H }, () => gauss() * 0.5); b2 = 0; M = { W1: W1.map(() => [0, 0]), b1: Array(H).fill(0), W2: Array(H).fill(0), b2: 0 }; epoca = 0; }
+  function fwd(x, y) { const h = W1.map((w, j) => Math.tanh(w[0] * x + w[1] * y + b1[j])); let z = b2; for (let j = 0; j < H; j++) z += W2[j] * h[j]; return { h, p: 1 / (1 + Math.exp(-z)) }; }
+  function passo(n) {
+    const lr = 0.15, mo = 0.9;
+    for (let it = 0; it < n; it++) {
+      const g = { W1: W1.map(() => [0, 0]), b1: Array(H).fill(0), W2: Array(H).fill(0), b2: 0 };
+      for (const q of pts) { const { h, p } = fwd(q.x, q.y), dz = (p - q.c) / pts.length;
+        g.b2 += dz; for (let j = 0; j < H; j++) { g.W2[j] += dz * h[j]; const dh = dz * W2[j] * (1 - h[j] * h[j]); g.W1[j][0] += dh * q.x; g.W1[j][1] += dh * q.y; g.b1[j] += dh; } }
+      M.b2 = mo * M.b2 - lr * g.b2; b2 += M.b2;
+      for (let j = 0; j < H; j++) { M.W2[j] = mo * M.W2[j] - lr * g.W2[j]; W2[j] += M.W2[j]; M.b1[j] = mo * M.b1[j] - lr * g.b1[j]; b1[j] += M.b1[j];
+        for (let k = 0; k < 2; k++) { M.W1[j][k] = mo * M.W1[j][k] - lr * g.W1[j][k]; W1[j][k] += M.W1[j][k]; } }
+      epoca++;
+    }
+  }
+  const toPx = (x, y) => [(x + 1) / 2 * cv.width, (1 - (y + 1) / 2) * cv.height];
+  function desenha() {
+    const cw = 12, ch = 12;
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    for (let px = 0; px < cv.width; px += cw) for (let py = 0; py < cv.height; py += ch) {
+      const x = (px + cw / 2) / cv.width * 2 - 1, y = 1 - (py + ch / 2) / cv.height * 2, p = epoca ? fwd(x, y).p : 0.5;
+      const r = Math.round(59 + (232 - 59) * p), g = Math.round(140 + (89 - 140) * p), b = Math.round(255 + (12 - 255) * p);
+      ctx.fillStyle = `rgba(${r},${g},${b},${epoca ? 0.28 : 0.06})`; ctx.fillRect(px, py, cw, ch);
+    }
+    for (const q of pts) { const [a, b] = toPx(q.x, q.y); ctx.beginPath(); ctx.arc(a, b, 6, 0, 7); ctx.fillStyle = q.c ? "#e8590c" : "#3b8cff"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+  }
+  function placar() {
+    if (!pts.length) { st.textContent = "Clique no quadro para marcar pontos, ou use o Exemplo pronto."; return; }
+    let loss = 0, ac = 0; for (const q of pts) { const p = Math.min(1 - 1e-7, Math.max(1e-7, fwd(q.x, q.y).p)); loss -= q.c ? Math.log(p) : Math.log(1 - p); ac += (p >= 0.5) === (q.c === 1); }
+    st.innerHTML = epoca ? `Época <b>${epoca}</b><br>Erro (loss): <b>${(loss / pts.length).toFixed(3)}</b><br>Acerto: <b>${Math.round(100 * ac / pts.length)}%</b>` : `${pts.length} pontos. Agora clique em Treinar.`;
+  }
+  function loop() { if (!rodando) return; passo(8); desenha(); placar(); if (epoca >= 4000) { parar(); st.insertAdjacentHTML("beforeend", "<br>Treino concluído."); return; } requestAnimationFrame(loop); }
+  function parar() { rodando = false; go.textContent = "▶ Treinar"; }
+  go.onclick = () => { if (pts.length < 2 || new Set(pts.map(p => p.c)).size < 2) { st.textContent = "Marque pontos das duas cores primeiro."; return; } rodando = !rodando; go.textContent = rodando ? "⏸ Pausar" : "▶ Treinar"; if (rodando) loop(); };
+  $(".rs", box).onclick = () => { parar(); init(); desenha(); placar(); };
+  $(".cl", box).onclick = () => { parar(); pts = []; init(); desenha(); placar(); };
+  $(".ex", box).onclick = () => { parar(); pts = []; for (let i = 0; i < 70; i++) { const a = rnd() * 6.283, r = rnd() * 0.35; pts.push({ x: r * Math.cos(a), y: r * Math.sin(a), c: 1 }); }
+    for (let i = 0; i < 90; i++) { const a = rnd() * 6.283, r = 0.6 + rnd() * 0.3; pts.push({ x: r * Math.cos(a), y: r * Math.sin(a), c: 0 }); } init(); desenha(); placar(); };
+  box.querySelectorAll(".dcor button").forEach(b => b.onclick = () => { cor = +b.dataset.c; box.querySelectorAll(".dcor button").forEach(x => x.classList.toggle("on", x === b)); });
+  cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2; pts.push({ x, y, c: cor }); desenha(); placar(); });
+  init(); desenha();
+}
+
+/* ---------- navegação ---------- */
+function firstLink(m) { return "#" + m.id; }
+function renderNav(cur) {
+  nav.innerHTML = `<a class="m ${!cur.mod && !cur.page ? "on" : ""}" href="#inicio"><span class="em" aria-hidden="true">🏠</span><span>Início<small>Mapa do curso e seu progresso</small></span></a>` + INDEX.map(m => {
+    const s = modStats(m), on = cur.mod === m.id;
+    return `<a class="m ${on ? "on" : ""}" href="#${m.id}" style="--mc:${fx(m.num)[1]}"><span class="em" aria-hidden="true">${fx(m.num)[0]}</span><span><span class="mono">${esc(m.num)}</span> · ${esc(m.title)}<small>${s.pct === 100 ? "🏆 concluído" : s.pct + "% concluído"} · ${esc(m.hours)}</small></span></a>`;
+  }).join("") + `<div class="tools">${[["buscar", "🔎", "Buscar no curso"], ["glossario", "📖", "Glossário"], ["certificado", "🎓", "Registro de estudo"], ["revisao", "🔁", "Revisão do dia"], ["progresso", "💾", "Meu progresso"], ["novidades", "🆕", "Novidades"]].map(([id, e, t]) => `<a class="m ${cur.page === id ? "on" : ""}" href="#${id}"><span class="em" aria-hidden="true">${e}</span><span>${t}</span></a>`).join("")}</div>`;
+}
+
+function stepsBar(m, curId) {
+  return `<nav class="steps" aria-label="Aulas do módulo">${m.lessons.map((l, i) => `<a href="#${l.id}" class="${(P.get("L:" + l.id) || {}).ok ? "dn" : ""} ${curId === l.id ? "cur" : ""}" title="${esc(l.title)}">${i + 1}</a>`).join("")}${m.exercises.length ? `<a href="#${m.id}-ex" class="${curId === "ex" ? "cur" : ""} ${m.exercises.every(e => (P.get("E:" + e.id) || {}).ok) ? "dn" : ""}" title="Exercícios">🏋️ Exercícios</a>` : ""}</nav>`;
+}
+
+async function modulePage(modId) {
+  const m = await getMod(modId); renderNav({ mod: m.id });
+  const s = modStats(INDEX.find(x => x.id === m.id) || m);
+  const next = m.lessons.find(l => !(P.get("L:" + l.id) || {}).ok);
+  const nEx = m.exercises.filter(e => (P.get("E:" + e.id) || {}).ok).length;
+  main.style.setProperty("--mc", fx(m.num)[1]);
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › Módulo ${esc(m.num)}</div>
+    <div class="modhead"><span class="em" aria-hidden="true">${fx(m.num)[0]}</span><h1>${esc(m.title)}</h1></div><p class="lead" style="font-size:18px;color:var(--muted)">${esc(m.summary)}</p>
+    <div class="stats"><div><b>${m.lessons.length}</b><span>aulas</span></div><div><b>${m.exercises.length}</b><span>exercícios</span></div><div><b>${esc(m.hours)}</b><span>tempo estimado</span></div><div><b>${esc(m.revised || "")}</b><span>revisado em</span></div><div><b>${s.pct}%</b><span>concluído</span></div></div>
+    <a href="#${next ? next.id : m.id + "-ex"}"><button class="pri">${!next ? "Ir para os exercícios →" : next === m.lessons[0] ? "Começar a aula 1 →" : "Continuar: aula " + (m.lessons.indexOf(next) + 1) + " →"}</button></a>
+    <div class="howto"><b>Como funciona:</b> leia as aulas em ordem. Deixe o <a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">Google Colaboratory</a> aberto em outra aba: em cada caixa de código, clique em <b>Copiar código</b>, cole numa célula do Colaboratory e rode com Shift + Enter. <b>Ver a saída esperada</b> mostra o que deve aparecer. No fim de cada aula, clique em <b>Concluir aula e continuar</b>. Depois das aulas, resolva os exercícios.</div>
+    <h2>Aulas</h2><ol class="lessons">${m.lessons.map((l, i) => `<li><a href="#${l.id}" class="${(P.get("L:" + l.id) || {}).ok ? "dn" : ""}"><span class="num">${(P.get("L:" + l.id) || {}).ok ? "✓" : i + 1}</span><span class="t">${esc(l.title)}</span><span class="min">${l.min || 10} min</span></a></li>`).join("")}
+    ${m.exercises.length ? `<li><a href="#${m.id}-ex"><span class="num">🏋️</span><span class="t">Exercícios<small>${nEx} de ${m.exercises.length} resolvidos</small></span></a></li>` : ""}</ol>
+    ${(MODREFS[m.num] || []).length ? `<section class="refs"><h2>🎬 Para ir além</h2><p class="status">Materiais gratuitos de outras escolas sobre o mesmo assunto. Opcionais: o curso já ensina tudo o que você precisa.</p>${MODREFS[m.num].map(([t, u, d]) => `<a class="ref" href="${u}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><small>${esc(d)}</small></a>`).join("")}</section>` : ""}`;
+  window.scrollTo(0, 0);
+}
+
+function home() {
+  renderNav({});
+  const tot = INDEX.reduce((a, m) => { const s = m.opcional ? { done: 0, total: 0 } : modStats(m); a.d += s.done; a.t += s.total; a.ex += m.exercises.length; a.l += m.lessons.length; return a; }, { d: 0, t: 0, ex: 0, l: 0 });
+  const next = CORE().find(m => modStats(m).pct < 100) || INDEX[0];
+  const W = 520, n = PLAN.length, pts = PLAN.map((p, i) => { const row = Math.floor(i / 5), col = i % 5, x = row % 2 ? 470 - col * 105 : 50 + col * 105; return [x, 45 + row * 105]; });
+  const path = pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+  const avail = new Set(INDEX.map(m => m.num));
+  const svg = `<svg viewBox="0 0 ${W} ${45 + Math.ceil(n / 5) * 105 - 40}" role="img" aria-label="Mapa do curso com os módulos em sequência">
+    <path d="${path}" fill="none" stroke="var(--acc)" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+    ${pts.map((p, i) => { const m = INDEX.find(x => x.num === PLAN[i][0]); const pct = m ? modStats(m).pct : 0; const has = avail.has(PLAN[i][0]);
+      return `<g><circle cx="${p[0]}" cy="${p[1]}" r="21" fill="${pct === 100 ? fx(PLAN[i][0])[1] : has ? "var(--panel)" : "var(--bg)"}" stroke="${has ? fx(PLAN[i][0])[1] : "var(--muted)"}" stroke-width="${has ? 3 : 1.5}" ${has ? "" : 'stroke-dasharray="3 3"'}/>
+      ${pct > 0 && pct < 100 ? `<circle cx="${p[0]}" cy="${p[1]}" r="21" fill="none" stroke="var(--sun)" stroke-width="5" pathLength="100" stroke-dasharray="${pct} 100" transform="rotate(-90 ${p[0]} ${p[1]})"/>` : ""}
+      <text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="14" fill="${pct === 100 ? "#fff" : "var(--ink)"}">${PLAN[i][0]}</text>
+      <text x="${p[0]}" y="${p[1] + 40}" text-anchor="middle" font-family="Nunito" font-size="11.5" fill="var(--ink)">${esc(PLAN[i][1])}</text></g>`; }).join("")}
+  </svg>`;
+  main.innerHTML = `<section class="hero"><div><div class="crumb">CURSO INTERATIVO · GRATUITO · EM PORTUGUÊS</div><h1>Inteligência Artificial do zero ao avançado</h1>
+    <p class="lead">Aprenda programando, sem instalar nada: o código roda ${PY_LOCAL ? "no próprio navegador ou " : ""}no Google Colaboratory, e os exercícios de código e de múltipla escolha são corrigidos automaticamente. Começa em "o que é uma variável" e chega a redes neurais, Transformers, RAG e agentes. Ganhe XP a cada aula, pergunta e exercício. ⭐</p>
+    ${(() => { const t = itensRevisaoIndex().length, n = pendentesHoje().length; return t ? `<a class="rvcard" href="#revisao">🔁 <b>Revisão do dia:</b> ${n ? n + (n > 1 ? " perguntas esperando" : " pergunta esperando") + " (uns " + Math.max(2, Math.round(Math.min(n, 10) * 0.6)) + " min)" : "tudo em dia ✓"}</a>` : ""; })()}
+    <p class="pessoal">📌 Curso pessoal de autoestudo: sem inscrição, sem professor e sem certificado oficial. Material produzido com ajuda de IA e revisado. <a href="#m00-a2">Entenda como funciona</a>.</p>
+    <div class="stats"><div><b>${PLAN.length}</b><span>módulos</span></div><div><b>${tot.l}</b><span>aulas curtas</span></div><div><b>${tot.ex}</b><span>exercícios com correção</span></div></div>
+    <a href="#${next.id}"><button class="pri">${tot.d ? "Continuar de onde parei" : "Começar agora"} →</button></a><br><a class="nbbtn" style="margin:12px 0 0;display:inline-block" href="${REPO_URL}" target="_blank" rel="noopener">📓 Notebooks e dados no GitHub ↗</a></div>
+    <div class="map">${svg}</div></section>
+    <h2>Módulos</h2><div class="cards">${PLAN.map(p => { const m = INDEX.find(x => x.num === p[0]);
+      if (!m) return `<div class="card soon"><div class="n">MÓDULO ${p[0]} · EM BREVE</div><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p></div>`;
+      const s = modStats(m);
+      return `<a class="card" href="#${m.id}" style="--mc:${fx(m.num)[1]}">${s.pct === 100 ? '<span class="badge">🏆 feito</span>' : ""}<span class="em" aria-hidden="true">${fx(m.num)[0]}</span><div class="n">MÓDULO ${esc(m.num)} · ${m.opcional ? "OPCIONAL · " : ""}${esc(m.hours)}</div><h3>${esc(m.title)}</h3><p>${esc(m.summary)}</p><div class="prog"><i style="width:${s.pct}%"></i></div><div class="status" style="margin-top:6px">${s.done} de ${s.total} itens concluídos</div></a>`; }).join("")}</div>`;
+}
+
+async function lesson(modId, lesId) {
+  const m = await getMod(modId); const idx = m.lessons.findIndex(l => l.id === lesId); const L = m.lessons[idx];
+  renderNav({ mod: m.id }); main.style.setProperty("--mc", fx(m.num)[1]);
+  const prev = m.lessons[idx - 1], next = m.lessons[idx + 1];
+  const nextHref = next ? "#" + next.id : m.exercises.length ? "#" + m.id + "-ex" : "#" + m.id;
+  const nextTxt = next ? "Concluir aula e continuar →" : m.exercises.length ? "Concluir aula e ir para os exercícios →" : "Concluir módulo →";
+  main.innerHTML = `<div class="topnav"><div class="bc"><a href="#inicio">Início</a> › <a href="#${m.id}">Módulo ${esc(m.num)}: ${esc(m.title)}</a> › Aula ${idx + 1} de ${m.lessons.length}</div></div>
+    ${stepsBar(m, L.id)}<h1>${esc(L.title)}</h1>
+    <div class="lesinfo"><b>⏱ cerca de ${L.min || 10} min</b>${L.blocks.some(b => b.t === "code" || b.t === "colab") ? `<a class="nbbtn" href="${NB_URL}${L.id}.ipynb" target="_blank" rel="noopener">📓 Abrir esta aula no Colaboratory ↗</a>` : ""}${(L.topics || []).length ? `<span>Nesta aula: ${L.topics.map(esc).join(" · ")}</span>` : ""}</div><div id="lb"></div>`;
+  const lb = $("#lb");
+  if (idx === 0 && m.intro.length) renderBlocks(lb, m.intro, L.id, "Q:" + L.id + "i");
+  renderBlocks(lb, L.blocks, L.id, "Q:" + L.id);
+  const hasCode = L.blocks.some(b => b.t === "code");
+  lb.insertAdjacentHTML("beforeend", `<div class="pager">${prev ? `<a href="#${prev.id}"><button>← Aula anterior</button></a>` : `<a href="#${m.id}"><button>← Visão geral do módulo</button></a>`}
+    <span class="row" style="margin:0"><a href="${nextHref}" id="nextlink"><button class="pri">${nextTxt}</button></a></span></div>`);
+  $("#nextlink").addEventListener("click", () => P.set("L:" + L.id, { ok: true }));
+  window.scrollTo(0, 0);
+}
+
+let SAMPLE = undefined;
+async function getSample() { if (SAMPLE !== undefined) return SAMPLE; try { SAMPLE = window.claude && claude.use ? await claude.use("sample") : null; } catch (e) { SAMPLE = null; } return SAMPLE; }
+
+function exCard(list, m, ex) {
+  const key = "E:" + ex.id, st = P.get(key) || {};
+  const d = document.createElement("details"); d.className = "ex"; d.open = !st.ok;
+  const lvl = ex.level;
+  d.innerHTML = `<summary><span class="mono">${esc(ex.num)}</span><b>${esc(ex.title)}</b><span>${lvl}</span><span class="st ${st.ok ? "ok" : st.tries ? "try" : ""}">${st.ok ? "✓ resolvido" : st.tries ? "tentado" : ""}</span></summary><div class="body"><div class="prompt">${md(ex.prompt)}</div><div class="work"></div><div class="fbk"></div><div class="aibox"></div><div class="sol" hidden></div></div>`;
+  list.appendChild(d);
+  const work = $(".work", d), fbk = $(".fbk", d), sol = $(".sol", d), aibox = $(".aibox", d), stEl = $(".st", d);
+  const mark = (ok, extra) => { const cur = P.get(key) || {}; P.set(key, Object.assign({ ok: cur.ok || ok, tries: (cur.tries || 0) + 1 }, extra || {})); const s = P.get(key); stEl.className = "st " + (s.ok ? "ok" : "try"); stEl.textContent = s.ok ? "✓ resolvido" : "tentado"; renderNav({ mod: m.id }); };
+  const showSol = () => {
+    sol.hidden = false; sol.innerHTML = `<h3>Gabarito comentado</h3>`;
+    if (ex.solution) { const p = document.createElement("pre"); p.textContent = ex.solution; sol.appendChild(p); }
+    if (ex.type === "mcq") sol.insertAdjacentHTML("beforeend", `<p><b>Resposta:</b> ${md(ex.choices[ex.answer]).replace(/^<p>|<\/p>\s*$/g, "")}</p>`);
+    if (ex.type === "num") sol.insertAdjacentHTML("beforeend", `<p><b>Resposta:</b> ${ex.answer}${ex.tol ? " (aceita-se ± " + ex.tol + ")" : ""}</p>`);
+    if (ex.type === "text") sol.insertAdjacentHTML("beforeend", `<p><b>Resposta modelo:</b></p>${md(ex.model)}`);
+    if (ex.explain) sol.insertAdjacentHTML("beforeend", md(ex.explain));
+  };
+  const solBtn = () => { const b = document.createElement("button"); b.textContent = "Ver gabarito"; b.onclick = () => {
+      if (!(P.get(key) || {}).ok && !b.dataset.c) { b.dataset.c = 1; b.textContent = "Tem certeza? Tentar mais um pouco ensina mais. Clique de novo para ver."; return; }
+      b.remove(); showSol(); }; return b; };
+
+  if (ex.type === "code") {
+    const ed = document.createElement("div"); ed.className = "cell"; work.appendChild(ed);
+    work.insertAdjacentHTML("afterbegin", `<div class="soPC">💻 Exercícios de código são bem mais confortáveis no computador, com o Colaboratory aberto em outra aba.</div>`);
+    ed.insertAdjacentHTML("beforeend", `<div class="head"><span class="lbl">1 · ESCREVA SUA SOLUÇÃO AQUI</span><button class="rst" title="Volta ao código inicial do exercício">Recomeçar</button></div>`);
+    const edHost = document.createElement("div"); ed.appendChild(edHost);
+    const E = editor(edHost, st.code ?? ex.starter, v => { clearTimeout(ed._t); ed._t = setTimeout(() => P.set(key, { code: v }), 1200); });
+    ed.insertAdjacentHTML("beforeend", (PY_LOCAL ? `<div class="tools"><button class="pri teste">2 · Testar aqui</button><span class="hint">Roda o seu código e os testes aqui mesmo, no navegador.</span></div><pre class="out tout" hidden aria-live="polite"></pre>` : "") + `<div class="tools"><button class="${PY_LOCAL ? "" : "pri "}send">${PY_LOCAL ? "Ou copiar para o Colaboratory" : "2 · Copiar para o Colaboratory"}</button>${colabLink()}<span class="hint">Cole numa célula vazia do Colaboratory e rode com Shift + Enter.</span></div>
+      <div class="tools"><a class="nbbtn" href="${NB_URL}${ex.id}.ipynb" target="_blank" rel="noopener">📓 Ou abra o notebook pronto deste exercício ↗</a><span class="hint">Já vem com o enunciado e a correção.</span></div>
+      <div class="concl"><label>${PY_LOCAL ? "Se resolveu no Colaboratory: código de conclusão" : "3 · Código de conclusão"} <small>(aparece no Colaboratory quando todos os testes passam)</small></label>
+      <div class="row" style="margin:4px 0 0"><input class="cc" placeholder="IA-XXXXXXXX" autocomplete="off" spellcheck="false"><button class="ok">Confirmar</button></div></div>
+      <div class="tools"><button class="hintb" hidden>Pedir dica à IA</button></div>`);
+    const send = $(".send", ed);
+    send.onclick = async () => {
+      P.set(key, { code: E.get() }); const txt = celulaCorrecao(ex, E.get());
+      const old = $(".manual", ed); if (old) old.remove();
+      if (!(await copiar(txt, send, PY_LOCAL ? "Ou copiar para o Colaboratory" : "2 · Copiar para o Colaboratory"))) {
+        send.closest(".tools").insertAdjacentHTML("afterend", `<div class="manual note">O navegador não deixou copiar sozinho. Clique dentro da caixa abaixo, aperte Ctrl+A e depois Ctrl+C (no celular: segure e escolha Selecionar tudo → Copiar).<textarea readonly rows="6" style="width:100%;font:13px/1.4 'JetBrains Mono',monospace;margin-top:6px"></textarea></div>`);
+        const t = $(".manual textarea", ed); t.value = txt; t.focus(); t.select();
+      }
+    };
+    if (PY_LOCAL) {
+      const tb = $(".teste", ed), tout = $(".tout", ed);
+      tb.onclick = async () => {
+        tb.disabled = true; P.set(key, { code: E.get() });
+        try {
+          const { run, grade } = await testarAqui(ex, E.get(), tout);
+          showOut(tout, run);
+          const lista = document.createElement("div"); lista.className = "tres";
+          lista.innerHTML = `<b>Correção automática</b>` + grade.results.map(t => `<div class="${t.ok ? "tok" : "tno"}">${t.ok ? "✓" : "✗"} ${esc(t.name)}${t.ok ? "" : `<br><small>→ ${esc(t.msg)}</small>`}</div>`).join("");
+          tout.appendChild(lista);
+          if (grade.ok) {
+            mark(true, { code: E.get() });
+            fbk.innerHTML = `<div class="banner ok">Todos os testes passaram! Exercício resolvido. Compare com o gabarito comentado abaixo.</div>`;
+            if (sol.hidden) showSol();
+          } else {
+            const n = grade.results.filter(t => t.ok).length;
+            fbk.innerHTML = `<div class="banner no">${n} de ${grade.results.length} testes passaram. Leia as mensagens acima, ajuste o código e teste de novo.</div>`;
+          }
+        } catch (e) { pyStatus(tout, "Não foi possível testar aqui (" + (e.message || e) + "). Use o Colaboratory."); }
+        tb.disabled = false;
+      };
+    }
+    const cc = $(".cc", ed);
+    const conferir = () => {
+      const v = cc.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (!v) return;
+      if (v === codigoConclusao(ex.id)) {
+        mark(true, { code: E.get() });
+        fbk.innerHTML = `<div class="banner ok">Correto! Exercício resolvido. Compare com o gabarito comentado abaixo.</div>`;
+        if (sol.hidden) showSol();
+      } else {
+        fbk.innerHTML = `<div class="banner no">Esse código não confere com este exercício. Ele só aparece no Colaboratory quando todos os testes passam, e cada exercício tem o seu. Confira se copiou o exercício certo.</div>`;
+      }
+    };
+    $(".ok", ed).onclick = conferir; cc.addEventListener("keydown", e => { if (e.key === "Enter") conferir(); });
+    getSample().then(s => { if (s) $(".hintb", ed).hidden = false; });
+    $(".hintb", ed).onclick = async () => {
+      const s = await getSample(); if (!s) return;
+      aibox.innerHTML = `<div class="ai">Pensando numa dica…</div>`; const box = $(".ai", aibox);
+      const prompt = `Você é um professor paciente de um curso de Python e Inteligência Artificial para iniciantes, em português do Brasil.\nO aluno está resolvendo o exercício abaixo e ainda não acertou.\nDê UMA dica curta (no máximo 5 frases) que ajude o aluno a descobrir o erro sozinho. NÃO escreva a solução nem o código corrigido completo; no máximo cite um trecho de uma linha. Explique em linguagem simples.\n\nENUNCIADO:\n${ex.prompt}\n\nCÓDIGO DO ALUNO:\n${E.get()}\n\nTESTES QUE O CÓDIGO PRECISA PASSAR:\n${(ex.tests || []).join("\n\n").slice(0, 3000) || JSON.stringify(ex.io).slice(0, 3000)}`;
+      try { const r = await s(prompt, { onText: ({ text }) => { box.textContent = text; } }); box.textContent = r.text; }
+      catch (e) { box.textContent = e && e.code === "rate_limited" ? "Limite de uso da IA atingido. Tente mais tarde." : "Não foi possível pedir a dica agora."; }
+    };
+    $(".rst", ed).onclick = () => { if (confirm("Apagar seu código e voltar ao código inicial?")) { E.set(ex.starter); fbk.innerHTML = ""; } };
+    work.appendChild(solBtn());
+    setTimeout(() => E.refresh(), 0); d.addEventListener("toggle", () => E.refresh());
+  } else if (ex.type === "prompt") {
+    const c = ex.checks || {};
+    work.innerHTML = `<label style="font-weight:600;font-size:14px">Seu prompt (use <code>{entrada}</code> onde o texto de cada caso deve entrar)</label>
+      <textarea class="pt" rows="8" style="width:100%;font:15px/1.5 Nunito,sans-serif" spellcheck="false"></textarea>
+      <p class="status">Casos de teste: ${c.inputs.length}. A página envia seu prompt para a IA uma vez por caso e confere as respostas automaticamente.</p>
+      <div class="row"><button class="pri send">Testar meu prompt</button></div><div class="cases"></div>`;
+    const pt = $(".pt", work); pt.value = st.code ?? ex.starter;
+    pt.addEventListener("input", () => { clearTimeout(pt._t); pt._t = setTimeout(() => P.set(key, { code: pt.value }), 1200); });
+    $(".send", work).onclick = async () => {
+      const s = await getSample(); const cases = $(".cases", work);
+      if (!s) { fbk.innerHTML = `<div class="banner no">${esc(NO_AI)}</div>`; return; }
+      if (!pt.value.includes("{entrada}")) { fbk.innerHTML = `<div class="banner no">Coloque {entrada} no seu prompt, no lugar onde o texto de cada caso deve entrar.</div>`; return; }
+      $(".send", work).disabled = true; cases.innerHTML = ""; fbk.innerHTML = `<p class="status">Testando ${c.inputs.length} casos…</p>`;
+      let okTodos = true;
+      for (let i = 0; i < c.inputs.length; i++) {
+        const div = document.createElement("div"); div.className = "case"; div.innerHTML = `<b>Caso ${i + 1}:</b> <span></span><pre>…</pre>`; $("span", div).textContent = c.inputs[i]; cases.appendChild(div);
+        try {
+          const r = await s(pt.value.split("{entrada}").join(c.inputs[i]));
+          $("pre", div).textContent = r.text;
+          let falhas = checarSaida(r.text, c, i);
+          if (!falhas.length && c.judge) {
+            try {
+              const j = await s(`Avalie se a RESPOSTA atende ao CRITÉRIO. Responda APENAS com um JSON {"ok": true ou false, "motivo": "frase curta em português"}.\nCRITÉRIO: ${c.judge}\nTEXTO DE ENTRADA: ${c.inputs[i]}\nRESPOSTA: ${r.text}`);
+              const jj = extrairJSON(j.text); if (jj && jj.ok === false) falhas.push("avaliação da IA: " + (jj.motivo || "não atende ao critério"));
+            } catch (e) {}
+          }
+          div.insertAdjacentHTML("beforeend", falhas.length ? `<ul class="res">${falhas.map(f => `<li class="no">${esc(f)}</li>`).join("")}</ul>` : `<ul class="res"><li class="ok">passou</li></ul>`);
+          if (falhas.length) okTodos = false;
+        } catch (e) { $("pre", div).textContent = aiError(e); okTodos = false; break; }
+      }
+      fbk.innerHTML = `<div class="banner ${okTodos ? "ok" : "no"}">${okTodos ? "Seu prompt passou em todos os casos!" : "Alguns casos falharam. Ajuste o prompt e teste de novo. Lembre: modelos variam um pouco a cada execução."}</div>`;
+      mark(okTodos, { code: pt.value }); if (okTodos && sol.hidden) showSol();
+      $(".send", work).disabled = false;
+    };
+    work.appendChild(solBtn());
+  } else if (ex.type === "mcq") {
+    work.innerHTML = `<div class="opts">${ex.choices.map((c, i) => `<button data-i="${i}">${md(c).replace(/^<p>|<\/p>\s*$/g, "")}</button>`).join("")}</div>`;
+    const btns = [...work.querySelectorAll("button")];
+    const show = (i, save) => { btns.forEach((b, j) => b.className = j === i ? (i === ex.answer ? "right" : "wrong") : ""); const ok = i === ex.answer;
+      fbk.innerHTML = `<div class="banner ${ok ? "ok" : "no"}">${ok ? "Correto!" : "Não é essa. Pense de novo ou veja o gabarito."}</div>`; if (save) mark(ok, { a: i }); if (ok && sol.hidden) showSol(); };
+    btns.forEach(b => b.onclick = () => show(+b.dataset.i, true));
+    if (st.a !== undefined) show(st.a, false);
+    work.appendChild(solBtn());
+  } else if (ex.type === "num") {
+    work.innerHTML = `<div class="row"><label>Sua resposta: <input type="text" inputmode="decimal" size="12" value="${esc(st.v ?? "")}"></label><button class="pri">Conferir</button></div>`;
+    const inp = $("input", work);
+    const check = save => { const v = parseFloat(String(inp.value).replace(",", ".")); if (isNaN(v)) { fbk.innerHTML = `<div class="banner no">Digite um número.</div>`; return; }
+      const ok = Math.abs(v - ex.answer) <= (ex.tol || 1e-9) + 1e-9; fbk.innerHTML = `<div class="banner ${ok ? "ok" : "no"}">${ok ? "Correto!" : "Ainda não. Confira as contas."}</div>`; if (save) mark(ok, { v: inp.value }); if (ok && sol.hidden) showSol(); };
+    $("button", work).onclick = () => check(true); inp.addEventListener("keydown", e => { if (e.key === "Enter") check(true); });
+    if (st.v !== undefined) check(false);
+    work.appendChild(solBtn());
+  } else if (ex.type === "text") {
+    work.innerHTML = `<textarea rows="6" style="width:100%;font-family:Nunito,sans-serif" placeholder="Escreva sua resposta com suas palavras…"></textarea><div class="row"><button class="pri save">Salvar e ver a resposta modelo</button><button class="aib" hidden>Pedir avaliação à IA</button></div>`;
+    const ta = $("textarea", work); ta.value = st.txt || "";
+    ta.addEventListener("input", () => { clearTimeout(ta._t); ta._t = setTimeout(() => P.set(key, { txt: ta.value }), 1200); });
+    $(".save", work).onclick = () => { if (ta.value.trim().length < 15) { fbk.innerHTML = `<div class="banner no">Escreva pelo menos uma ou duas frases antes de comparar.</div>`; return; } mark(true, { txt: ta.value }); fbk.innerHTML = ""; showSol(); };
+    getSample().then(s => { if (s) $(".aib", work).hidden = false; });
+    $(".aib", work).onclick = async () => { const s = await getSample(); if (!s || ta.value.trim().length < 15) return;
+      aibox.innerHTML = `<div class="ai">Lendo sua resposta…</div>`; const box = $(".ai", aibox);
+      const prompt = `Você é um professor de um curso introdutório de Inteligência Artificial, em português do Brasil. Avalie a resposta do aluno à pergunta abaixo. Compare com a resposta de referência, mas aceite respostas diferentes que estejam corretas. Responda em até 6 frases: o que está certo, o que falta ou está impreciso, e uma sugestão. Seja encorajador e direto.\n\nPERGUNTA:\n${ex.prompt}\n\nRESPOSTA DE REFERÊNCIA:\n${ex.model}\n\nRESPOSTA DO ALUNO:\n${ta.value}`;
+      try { const r = await s(prompt, { onText: ({ text }) => { box.textContent = text; } }); box.textContent = r.text; } catch (e) { box.textContent = "Não foi possível pedir a avaliação agora."; } };
+    if (st.ok) showSol();
+  }
+  if (st.ok && ex.type === "code") showSol();
+}
+
+async function exercises(modId) {
+  const m = await getMod(modId); renderNav({ mod: m.id });
+  main.innerHTML = `<div class="bc"><a href="#inicio">Início</a> › <a href="#${m.id}">Módulo ${esc(m.num)}: ${esc(m.title)}</a> › Exercícios</div>${stepsBar(m, "ex")}<h1>Exercícios</h1>
+    <div class="howto"><b>Exercícios de código:</b> (1) escreva a solução na caixa; (2) clique em <b>Copiar para o Colaboratory</b>, cole numa célula do Colaboratory e rode: ele mostra o que seu programa imprime e cada teste com ✓ ou ✗; (3) quando tudo passar, o Colaboratory mostra um <b>código de conclusão</b>: cole aqui para marcar o exercício como resolvido. Os outros tipos de exercício são corrigidos aqui mesmo. O gabarito comentado aparece quando você acerta (ou se clicar em Ver gabarito).</div><div>${md(m.exIntro)}</div><div id="exl"></div>`;
+  const list = $("#exl"); for (const ex of m.exercises) exCard(list, m, ex);
+  const i = INDEX.findIndex(x => x.id === m.id), nx = INDEX[i + 1];
+  list.insertAdjacentHTML("beforeend", `<div class="pager"><a href="#${m.id}"><button>← Visão geral do módulo</button></a>${nx ? `<a href="#${nx.id}"><button class="pri">Próximo módulo: ${esc(nx.title)} →</button></a>` : ""}</div>`);
+  window.scrollTo(0, 0);
+}
+
+async function route() {
+  nav.classList.remove("open");
+  const h = (location.hash || "#inicio").slice(1);
+  try {
+    let m;
+    if (h === "inicio" || !h) return home();
+    if (h === "glossario") return await glossario();
+    if (h === "buscar" || h.startsWith("buscar?")) return await buscar();
+    if (h === "certificado") return certificado();
+    if (h === "progresso") return meuProgresso();
+    if (h === "revisao") return revisao();
+    if (h === "novidades") return novidades();
+    if ((m = h.match(/^(m\d+)-ex$/))) return await exercises(m[1]);
+    if ((m = h.match(/^(m\d+)-a\d+$/))) return await lesson(m[1], h);
+    if ((m = h.match(/^(m\d+)$/))) return await modulePage(m[1]);
+    home();
+  } catch (e) { main.innerHTML = `<p>Não consegui abrir esta parte do curso. <a href="#inicio">Voltar ao início</a></p>`; }
+}
+
+const PLAN = [
+  ["00", "Comece aqui", "Comece aqui", "Como o curso funciona e como estudar sozinho."],
+  ["01", "Python 1", "Python do zero, parte 1", "Variáveis, contas, entrada de dados e decisões."],
+  ["02", "Python 2", "Python do zero, parte 2", "Repetições, listas, dicionários, funções e arquivos."],
+  ["03", "Fundamentos", "Fundamentos de IA", "História, tipos de IA, aprendizado de máquina, ética e ferramentas sem código."],
+  ["04", "Busca", "Agentes, busca e algoritmos genéticos", "BFS, DFS, A* e evolução artificial."],
+  ["05", "Dados", "Dados com NumPy, Pandas e gráficos", "Carregar, limpar, explorar e visualizar dados."],
+  ["06", "Matemática", "Matemática essencial para IA", "Vetores, matrizes, derivadas, gradiente e probabilidade, sem medo."],
+  ["07", "ML clássico", "Machine learning clássico", "Regressão, classificação, métricas, overfitting e agrupamento."],
+  ["08", "Redes neurais", "Redes neurais e deep learning", "Do perceptron à rede profunda, à mão e com Keras."],
+  ["09", "Visão", "Visão computacional", "Convolução, CNNs, transfer learning e Grad-CAM."],
+  ["10", "Reforço", "Aprendizado por reforço", "Agentes que aprendem por tentativa e erro: Q-learning."],
+  ["11", "Transformers", "Linguagem e Transformers por dentro", "Tokens, embeddings, atenção e como os LLMs são treinados."],
+  ["12", "LLMs", "LLMs na prática: prompts, RAG e agentes", "Engenharia de prompt, RAG, agentes, ferramentas e avaliação."],
+  ["13", "Responsável", "IA responsável e em produção", "Vieses, explicabilidade, privacidade, regulação, segurança e MLOps."],
+  ["14", "Avançado", "Avançado: PyTorch e LLMs por dentro", "Opcional: PyTorch, mini-GPT, LoRA, modelos abertos e MCP."],
+];
+
+$("#menu").onclick = () => nav.classList.toggle("open");
+window.addEventListener("hashchange", route);
+(async () => {
+  P.load();
+  try {
+    const [ix, gsrc] = await Promise.all([fetch(CPATH("index.json")).then(r => r.json()), fetch(CPATH("grader.json")).then(r => r.json()).then(j => j.src)]);
+    INDEX = ix; GRADER = gsrc;
+  } catch (e) { main.innerHTML = "<p>Não foi possível carregar o conteúdo do curso. Recarregue a página.</p>"; return; }
+  updateTotals(); route();
+  P.remote();
+})();
+}
+</script>
+</body>
+</html>
