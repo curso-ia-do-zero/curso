@@ -1,0 +1,1001 @@
+dias,umidade,verde,manchas,diagnostico
+66,54.0,0.58,3.0,saudável
+99,13.0,0.73,2.0,falta de água
+37,43.0,0.79,2.0,saudável
+20,48.0,0.79,0.0,saudável
+85,45.0,0.82,1.0,saudável
+87,61.0,0.38,4.0,falta de nutriente
+25,71.0,0.76,12.0,praga
+74,52.0,0.75,0.0,saudável
+63,16.0,0.72,2.0,falta de água
+88,59.0,0.76,0.0,saudável
+18,49.0,0.75,14.0,praga
+27,56.0,0.68,14.0,praga
+21,13.0,0.86,1.0,falta de água
+117,46.0,0.52,2.0,falta de nutriente
+85,28.0,0.66,1.0,falta de água
+27,35.0,0.45,0.0,falta de nutriente
+10,60.0,0.7,2.0,saudável
+101,49.0,0.8,0.0,saudável
+63,66.0,0.69,3.0,saudável
+11,65.0,0.66,4.0,saudável
+83,16.0,0.78,2.0,falta de água
+89,48.0,0.71,4.0,saudável
+55,22.0,0.76,2.0,falta de água
+43,30.0,0.71,3.0,saudável
+27,47.0,0.67,3.0,saudável
+52,49.0,0.56,1.0,saudável
+95,46.0,0.81,3.0,saudável
+107,16.0,0.77,2.0,falta de água
+33,51.0,0.59,0.0,saudável
+53,49.0,0.67,1.0,saudável
+60,53.0,0.72,1.0,saudável
+69,43.0,0.83,14.0,praga
+53,69.0,0.38,1.0,falta de nutriente
+78,16.0,0.8,4.0,falta de água
+82,50.0,0.77,1.0,saudável
+11,45.0,0.74,12.0,praga
+11,13.0,0.75,5.0,falta de água
+86,59.0,0.77,2.0,saudável
+99,48.0,0.7,10.0,praga
+115,52.0,0.6,2.0,saudável
+68,23.0,0.77,0.0,falta de água
+54,47.0,0.73,1.0,saudável
+30,54.0,0.64,2.0,saudável
+103,35.0,0.36,0.0,falta de nutriente
+23,43.0,0.82,4.0,saudável
+35,34.0,0.68,3.0,saudável
+62,22.0,0.72,4.0,falta de água
+70,48.0,0.71,1.0,saudável
+73,68.0,0.37,2.0,falta de nutriente
+37,28.0,0.69,3.0,falta de água
+37,17.0,0.73,5.0,falta de água
+33,55.0,0.8,3.0,saudável
+44,64.0,0.75,3.0,saudável
+80,56.0,0.8,5.0,saudável
+33,58.0,0.73,3.0,saudável
+13,20.0,0.75,0.0,falta de água
+82,23.0,0.63,2.0,falta de água
+119,46.0,0.77,2.0,saudável
+92,48.0,0.8,3.0,saudável
+87,51.0,0.47,3.0,falta de nutriente
+54,15.0,0.81,2.0,falta de água
+39,61.0,0.82,2.0,saudável
+82,46.0,0.75,1.0,saudável
+77,46.0,0.77,3.0,saudável
+93,56.0,0.88,17.0,praga
+16,45.0,0.69,18.0,praga
+36,42.0,0.77,4.0,saudável
+83,40.0,0.87,3.0,saudável
+111,50.0,0.48,3.0,falta de nutriente
+103,61.0,0.87,2.0,saudável
+92,24.0,0.75,1.0,falta de água
+99,56.0,0.7,2.0,saudável
+113,53.0,0.37,2.0,falta de nutriente
+24,47.0,0.8,20.0,praga
+96,51.0,0.71,16.0,praga
+26,20.0,0.76,3.0,falta de água
+59,53.0,0.72,4.0,saudável
+83,61.0,0.71,12.0,praga
+48,37.0,0.77,1.0,saudável
+41,63.0,0.81,0.0,saudável
+36,32.0,0.69,2.0,saudável
+113,13.0,0.73,0.0,falta de água
+13,42.0,0.88,0.0,saudável
+73,45.0,0.78,2.0,saudável
+23,48.0,0.64,1.0,saudável
+72,24.0,0.8,3.0,falta de água
+91,42.0,0.66,4.0,saudável
+94,24.0,0.64,3.0,falta de água
+31,26.0,0.74,1.0,falta de água
+107,47.0,0.84,15.0,praga
+46,,0.81,16.0,praga
+61,39.0,0.84,1.0,saudável
+110,54.0,0.8,13.0,praga
+72,50.0,0.51,2.0,falta de nutriente
+103,15.0,0.78,5.0,falta de água
+18,,0.87,3.0,falta de água
+103,15.0,0.88,5.0,falta de água
+112,66.0,0.64,15.0,praga
+25,56.0,0.77,1.0,saudável
+109,23.0,0.7,1.0,falta de água
+71,51.0,0.5,2.0,falta de nutriente
+16,57.0,0.79,3.0,saudável
+90,,0.75,4.0,falta de água
+49,64.0,0.7,1.0,saudável
+36,46.0,0.41,1.0,falta de nutriente
+109,46.0,0.74,2.0,saudável
+41,28.0,0.76,4.0,falta de água
+75,64.0,0.73,14.0,praga
+43,6.0,0.77,3.0,falta de água
+45,42.0,0.75,0.0,saudável
+71,15.0,0.8,3.0,falta de água
+49,51.0,0.55,3.0,saudável
+67,17.0,0.73,3.0,falta de água
+83,56.0,0.71,4.0,saudável
+68,68.0,0.77,2.0,saudável
+86,57.0,0.8,3.0,saudável
+100,48.0,0.76,1.0,saudável
+26,24.0,0.75,0.0,falta de água
+22,56.0,0.71,2.0,saudável
+59,21.0,0.8,2.0,falta de água
+88,20.0,0.87,5.0,falta de água
+102,64.0,0.77,16.0,praga
+60,54.0,0.76,4.0,saudável
+102,57.0,0.77,3.0,saudável
+30,67.0,0.71,3.0,saudável
+87,64.0,0.69,2.0,saudável
+85,11.0,0.69,3.0,falta de água
+99,39.0,0.42,1.0,falta de nutriente
+10,40.0,0.79,1.0,saudável
+86,13.0,0.76,0.0,falta de água
+68,55.0,0.72,16.0,praga
+102,15.0,0.79,3.0,falta de água
+102,58.0,0.39,3.0,falta de nutriente
+49,45.0,0.77,16.0,praga
+72,,0.71,1.0,saudável
+17,15.0,0.77,0.0,falta de água
+21,53.0,0.47,0.0,falta de nutriente
+20,56.0,0.36,2.0,falta de nutriente
+80,40.0,0.78,3.0,saudável
+75,16.0,0.84,4.0,falta de água
+111,19.0,0.71,4.0,falta de água
+11,56.0,0.57,1.0,saudável
+103,40.0,0.82,2.0,saudável
+103,58.0,0.75,0.0,saudável
+27,57.0,0.9,9.0,praga
+31,53.0,0.84,1.0,saudável
+101,54.0,0.71,1.0,saudável
+100,51.0,0.74,1.0,saudável
+101,53.0,0.78,3.0,saudável
+49,40.0,0.7,4.0,saudável
+99,61.0,0.85,12.0,praga
+21,55.0,0.79,5.0,saudável
+120,12.0,0.69,0.0,falta de água
+51,45.0,0.84,3.0,saudável
+29,8.0,0.65,3.0,falta de água
+11,63.0,0.79,0.0,saudável
+93,38.0,0.32,3.0,falta de nutriente
+32,49.0,0.81,1.0,saudável
+10,51.0,0.69,2.0,saudável
+26,54.0,0.49,4.0,falta de nutriente
+58,18.0,0.77,3.0,falta de água
+118,51.0,0.77,1.0,saudável
+75,39.0,0.77,2.0,saudável
+58,49.0,0.46,5.0,falta de nutriente
+70,51.0,0.67,0.0,saudável
+70,56.0,0.73,3.0,saudável
+28,54.0,0.74,11.0,praga
+16,62.0,0.76,5.0,saudável
+27,59.0,0.7,4.0,saudável
+16,40.0,0.79,0.0,saudável
+91,52.0,0.71,3.0,saudável
+76,56.0,0.7,3.0,saudável
+91,19.0,0.68,3.0,falta de água
+47,65.0,0.67,18.0,praga
+66,47.0,0.67,9.0,praga
+42,40.0,0.7,2.0,saudável
+79,36.0,0.84,12.0,praga
+28,47.0,0.74,4.0,saudável
+17,47.0,0.56,0.0,falta de nutriente
+94,48.0,0.62,3.0,saudável
+33,32.0,0.38,3.0,falta de nutriente
+114,52.0,0.3,0.0,falta de nutriente
+41,62.0,0.62,15.0,praga
+50,46.0,0.75,17.0,praga
+95,57.0,0.75,5.0,saudável
+51,28.0,0.77,1.0,falta de água
+32,44.0,0.58,3.0,falta de nutriente
+42,64.0,0.77,2.0,saudável
+96,16.0,0.81,0.0,falta de água
+29,60.0,0.67,3.0,saudável
+60,73.0,0.71,0.0,saudável
+44,23.0,0.78,2.0,falta de água
+54,52.0,0.68,4.0,saudável
+101,23.0,0.8,1.0,falta de água
+80,,0.74,5.0,falta de água
+19,61.0,0.8,4.0,saudável
+87,44.0,0.53,7.0,praga
+100,45.0,0.81,5.0,saudável
+82,55.0,0.78,5.0,saudável
+16,57.0,0.79,0.0,saudável
+66,56.0,0.38,2.0,falta de nutriente
+69,,0.86,5.0,falta de água
+13,50.0,0.69,2.0,saudável
+95,58.0,0.26,2.0,falta de nutriente
+26,58.0,0.33,1.0,falta de nutriente
+47,44.0,0.37,2.0,falta de nutriente
+45,41.0,0.79,3.0,saudável
+107,54.0,0.74,5.0,saudável
+114,48.0,0.69,16.0,praga
+94,39.0,0.73,15.0,praga
+49,59.0,0.93,5.0,saudável
+81,19.0,0.69,3.0,falta de água
+82,65.0,0.81,0.0,saudável
+49,52.0,0.73,3.0,saudável
+38,53.0,0.75,3.0,saudável
+25,39.0,0.81,0.0,saudável
+60,65.0,0.81,4.0,saudável
+76,58.0,0.77,13.0,praga
+90,17.0,0.67,4.0,falta de água
+32,50.0,0.76,2.0,saudável
+81,51.0,0.76,3.0,saudável
+107,55.0,0.7,0.0,saudável
+95,18.0,0.67,1.0,falta de água
+107,20.0,0.83,2.0,falta de água
+98,70.0,0.66,1.0,saudável
+64,55.0,0.79,0.0,saudável
+120,20.0,0.69,1.0,falta de água
+86,39.0,0.79,17.0,praga
+61,19.0,0.6,2.0,falta de água
+90,55.0,0.8,17.0,praga
+114,43.0,0.72,0.0,saudável
+48,42.0,0.67,5.0,saudável
+11,50.0,0.88,16.0,praga
+27,,0.74,3.0,falta de água
+91,63.0,0.76,0.0,saudável
+57,44.0,0.75,0.0,saudável
+13,46.0,0.79,2.0,saudável
+65,14.0,0.7,5.0,falta de água
+110,47.0,0.85,3.0,saudável
+86,59.0,0.68,1.0,saudável
+114,48.0,0.4,2.0,falta de nutriente
+85,40.0,0.75,5.0,praga
+17,45.0,0.89,15.0,praga
+16,38.0,0.71,3.0,saudável
+98,47.0,0.77,2.0,saudável
+112,56.0,0.71,2.0,saudável
+69,52.0,0.69,4.0,saudável
+32,51.0,0.76,2.0,saudável
+103,40.0,0.84,0.0,saudável
+35,45.0,0.65,5.0,saudável
+96,48.0,0.76,19.0,praga
+19,54.0,0.78,4.0,saudável
+59,75.0,0.73,1.0,saudável
+65,46.0,0.72,19.0,praga
+72,13.0,0.69,4.0,falta de água
+112,41.0,0.44,1.0,falta de nutriente
+79,42.0,0.7,3.0,saudável
+83,34.0,0.81,19.0,praga
+101,45.0,0.7,17.0,praga
+64,13.0,0.76,0.0,falta de água
+89,52.0,0.83,12.0,praga
+105,18.0,0.67,1.0,falta de água
+12,47.0,0.68,2.0,saudável
+115,61.0,0.42,2.0,falta de nutriente
+106,7.0,0.7,2.0,falta de água
+72,60.0,0.81,3.0,saudável
+81,26.0,0.8,1.0,falta de água
+98,50.0,0.76,3.0,saudável
+78,40.0,0.82,21.0,praga
+119,28.0,0.72,2.0,falta de água
+82,44.0,0.75,0.0,saudável
+13,47.0,0.82,7.0,praga
+41,49.0,0.91,13.0,praga
+74,60.0,0.43,1.0,falta de nutriente
+80,58.0,0.72,0.0,saudável
+86,8.0,0.85,3.0,falta de água
+91,49.0,0.75,3.0,saudável
+70,50.0,0.64,2.0,saudável
+21,59.0,0.77,0.0,saudável
+43,67.0,0.74,0.0,saudável
+70,41.0,0.42,1.0,falta de nutriente
+39,63.0,0.81,2.0,saudável
+63,60.0,0.71,4.0,saudável
+108,7.0,0.7,3.0,falta de água
+39,46.0,0.69,10.0,praga
+107,53.0,0.83,10.0,praga
+118,55.0,0.44,2.0,falta de nutriente
+25,46.0,0.56,17.0,praga
+110,19.0,0.81,2.0,falta de água
+92,48.0,0.5,1.0,falta de nutriente
+53,66.0,0.55,3.0,saudável
+87,38.0,0.86,3.0,saudável
+23,40.0,0.87,13.0,praga
+61,35.0,0.75,3.0,saudável
+51,58.0,0.59,1.0,falta de nutriente
+54,44.0,0.72,2.0,saudável
+100,45.0,0.71,1.0,saudável
+45,60.0,0.82,2.0,saudável
+74,11.0,0.71,3.0,falta de água
+89,45.0,0.53,0.0,falta de nutriente
+97,64.0,0.32,3.0,falta de nutriente
+60,57.0,0.64,2.0,saudável
+96,52.0,0.71,1.0,saudável
+85,23.0,0.8,0.0,falta de água
+29,39.0,0.62,3.0,saudável
+87,52.0,0.73,2.0,saudável
+50,25.0,0.71,2.0,falta de água
+118,46.0,0.69,3.0,saudável
+99,43.0,0.65,4.0,saudável
+85,40.0,0.67,4.0,saudável
+87,55.0,0.69,3.0,saudável
+18,58.0,0.37,4.0,falta de nutriente
+100,12.0,0.72,5.0,falta de água
+34,57.0,0.71,20.0,praga
+93,47.0,0.67,15.0,praga
+75,66.0,0.76,3.0,saudável
+119,43.0,0.76,1.0,saudável
+12,23.0,0.64,2.0,falta de água
+83,48.0,0.81,2.0,saudável
+60,42.0,0.73,2.0,saudável
+72,46.0,0.5,2.0,falta de nutriente
+43,57.0,0.35,2.0,falta de nutriente
+85,62.0,0.67,3.0,saudável
+29,55.0,0.37,0.0,falta de nutriente
+25,7.0,0.67,3.0,falta de água
+15,59.0,0.34,1.0,falta de nutriente
+20,33.0,0.89,0.0,saudável
+11,69.0,0.79,0.0,saudável
+48,,0.74,13.0,praga
+28,53.0,0.46,3.0,falta de nutriente
+85,61.0,0.68,1.0,saudável
+114,49.0,0.72,15.0,praga
+119,50.0,0.68,3.0,saudável
+46,13.0,0.7,2.0,falta de água
+107,53.0,0.4,3.0,falta de nutriente
+114,53.0,0.71,4.0,saudável
+75,54.0,0.44,4.0,falta de nutriente
+20,22.0,0.81,1.0,saudável
+16,51.0,0.75,13.0,praga
+77,38.0,0.77,13.0,praga
+77,77.0,0.75,14.0,praga
+68,59.0,0.68,13.0,praga
+74,60.0,0.72,3.0,saudável
+80,26.0,0.79,1.0,falta de água
+50,58.0,0.37,3.0,falta de nutriente
+104,23.0,0.71,1.0,falta de água
+90,16.0,0.77,2.0,falta de água
+53,60.0,0.78,3.0,saudável
+90,54.0,0.74,2.0,saudável
+83,59.0,0.39,1.0,falta de nutriente
+42,62.0,0.77,3.0,saudável
+33,52.0,0.46,2.0,falta de nutriente
+42,42.0,0.74,3.0,saudável
+97,59.0,0.74,2.0,saudável
+26,66.0,0.76,2.0,saudável
+69,9.0,0.7,1.0,falta de água
+116,62.0,0.81,5.0,saudável
+18,54.0,0.83,5.0,saudável
+70,58.0,0.73,1.0,saudável
+42,18.0,0.58,1.0,falta de água
+102,9.0,0.66,4.0,falta de água
+24,55.0,0.79,0.0,saudável
+76,61.0,0.47,4.0,falta de nutriente
+92,65.0,0.42,3.0,falta de nutriente
+24,60.0,0.65,23.0,praga
+54,44.0,0.78,4.0,saudável
+25,54.0,0.75,21.0,praga
+68,50.0,0.74,2.0,saudável
+10,53.0,0.71,18.0,praga
+77,62.0,0.77,3.0,saudável
+43,39.0,0.66,0.0,saudável
+51,,0.76,2.0,saudável
+97,56.0,0.38,2.0,falta de nutriente
+119,43.0,0.85,2.0,saudável
+64,62.0,0.6,13.0,praga
+93,47.0,0.75,2.0,saudável
+53,52.0,0.69,20.0,praga
+81,29.0,0.77,3.0,saudável
+53,62.0,0.81,1.0,saudável
+26,16.0,0.64,2.0,falta de água
+106,,0.84,1.0,saudável
+51,13.0,0.71,2.0,falta de água
+49,35.0,0.72,3.0,saudável
+52,60.0,0.69,3.0,saudável
+99,62.0,0.58,0.0,saudável
+88,34.0,0.7,1.0,saudável
+29,54.0,0.65,3.0,saudável
+19,49.0,0.62,11.0,praga
+78,29.0,0.82,1.0,falta de água
+25,40.0,0.82,0.0,saudável
+27,59.0,0.4,2.0,falta de nutriente
+98,63.0,0.67,0.0,saudável
+90,16.0,0.82,1.0,falta de água
+52,43.0,0.75,2.0,saudável
+90,,0.72,0.0,falta de água
+43,10.0,0.68,3.0,falta de água
+61,38.0,0.75,3.0,saudável
+21,39.0,0.49,3.0,falta de nutriente
+101,27.0,0.71,0.0,falta de água
+19,21.0,0.71,2.0,falta de água
+114,63.0,0.78,2.0,saudável
+56,43.0,0.78,3.0,saudável
+42,73.0,0.83,3.0,saudável
+61,56.0,0.72,1.0,saudável
+79,61.0,0.65,2.0,saudável
+117,15.0,0.75,3.0,falta de água
+115,43.0,0.62,2.0,saudável
+83,39.0,0.63,3.0,falta de nutriente
+118,61.0,0.81,3.0,saudável
+34,63.0,0.43,2.0,falta de nutriente
+12,56.0,0.77,1.0,saudável
+85,52.0,0.75,16.0,praga
+114,53.0,0.72,14.0,praga
+11,9.0,0.75,0.0,falta de água
+108,40.0,0.74,0.0,saudável
+92,53.0,0.76,2.0,saudável
+92,52.0,0.42,1.0,falta de nutriente
+44,15.0,0.75,1.0,falta de água
+101,27.0,0.64,2.0,saudável
+85,15.0,0.63,0.0,falta de água
+101,33.0,0.82,2.0,saudável
+116,30.0,0.95,5.0,saudável
+67,30.0,0.75,2.0,falta de água
+119,54.0,0.33,1.0,falta de nutriente
+47,52.0,0.83,1.0,saudável
+71,53.0,0.65,0.0,saudável
+111,68.0,0.63,2.0,saudável
+17,,0.79,5.0,saudável
+38,66.0,0.84,19.0,praga
+16,54.0,0.78,14.0,praga
+88,19.0,0.73,1.0,falta de água
+40,67.0,0.86,3.0,saudável
+27,71.0,0.7,1.0,saudável
+20,50.0,0.73,14.0,praga
+91,41.0,0.71,0.0,saudável
+41,53.0,0.66,3.0,saudável
+114,65.0,0.6,2.0,falta de nutriente
+108,67.0,0.73,1.0,saudável
+47,53.0,0.73,0.0,saudável
+44,55.0,0.78,2.0,saudável
+108,67.0,0.56,3.0,falta de nutriente
+46,54.0,0.83,3.0,saudável
+74,58.0,0.46,3.0,falta de nutriente
+102,61.0,0.67,2.0,saudável
+105,50.0,0.66,2.0,saudável
+94,44.0,0.71,4.0,saudável
+77,75.0,0.61,0.0,falta de nutriente
+45,47.0,0.77,4.0,saudável
+36,15.0,0.75,2.0,falta de água
+65,11.0,0.82,0.0,falta de água
+119,53.0,0.71,13.0,praga
+72,55.0,0.79,0.0,saudável
+54,49.0,0.75,3.0,saudável
+90,12.0,0.78,2.0,falta de água
+26,68.0,0.69,1.0,saudável
+24,49.0,0.8,4.0,saudável
+50,52.0,0.67,15.0,praga
+93,65.0,0.5,4.0,falta de nutriente
+103,43.0,0.63,3.0,saudável
+20,41.0,0.71,0.0,saudável
+25,46.0,0.38,2.0,falta de nutriente
+75,11.0,0.85,0.0,falta de água
+92,60.0,0.86,12.0,praga
+114,6.0,0.67,6.0,falta de água
+55,46.0,0.82,1.0,saudável
+29,42.0,0.64,2.0,saudável
+38,37.0,0.87,3.0,saudável
+95,11.0,0.71,1.0,falta de água
+82,59.0,0.78,1.0,saudável
+53,53.0,0.76,2.0,saudável
+72,53.0,0.68,2.0,saudável
+35,7.0,0.74,0.0,falta de água
+72,56.0,0.77,2.0,saudável
+67,56.0,0.66,6.0,praga
+28,70.0,0.77,1.0,saudável
+31,58.0,0.42,2.0,falta de nutriente
+99,26.0,0.45,4.0,falta de nutriente
+59,57.0,0.81,13.0,praga
+24,61.0,0.69,0.0,saudável
+75,57.0,0.36,2.0,falta de nutriente
+65,46.0,0.79,3.0,saudável
+95,42.0,0.67,3.0,saudável
+26,52.0,0.75,2.0,saudável
+100,58.0,0.67,0.0,saudável
+110,60.0,0.83,0.0,saudável
+108,35.0,0.75,20.0,praga
+27,55.0,0.79,2.0,saudável
+63,64.0,0.7,0.0,saudável
+48,59.0,0.3,1.0,falta de nutriente
+111,76.0,0.73,3.0,saudável
+109,19.0,0.78,1.0,falta de água
+109,24.0,0.78,2.0,falta de água
+105,60.0,0.49,2.0,falta de nutriente
+64,11.0,0.76,0.0,falta de água
+12,,0.31,1.0,falta de nutriente
+22,52.0,0.33,3.0,falta de nutriente
+34,21.0,0.72,0.0,falta de água
+50,56.0,0.67,4.0,saudável
+67,64.0,0.75,3.0,saudável
+92,74.0,0.67,3.0,saudável
+35,47.0,0.78,11.0,praga
+72,49.0,0.74,1.0,saudável
+63,38.0,0.76,13.0,praga
+30,59.0,0.76,5.0,saudável
+37,41.0,0.72,3.0,saudável
+105,53.0,0.81,1.0,saudável
+63,56.0,0.89,0.0,saudável
+81,64.0,0.78,1.0,saudável
+48,52.0,0.75,1.0,saudável
+24,47.0,0.46,0.0,falta de nutriente
+40,46.0,0.7,1.0,saudável
+101,61.0,0.68,4.0,saudável
+107,49.0,0.7,8.0,praga
+67,53.0,0.77,2.0,saudável
+81,17.0,0.76,4.0,falta de água
+49,64.0,0.85,8.0,praga
+109,63.0,0.64,3.0,saudável
+68,13.0,0.78,0.0,falta de água
+81,22.0,0.84,3.0,falta de água
+69,55.0,0.66,0.0,saudável
+70,57.0,0.36,0.0,falta de nutriente
+118,55.0,0.78,11.0,praga
+68,64.0,0.74,15.0,praga
+85,20.0,0.63,3.0,falta de água
+56,51.0,0.69,2.0,saudável
+40,8.0,0.8,3.0,falta de água
+26,62.0,0.81,8.0,praga
+56,60.0,0.73,16.0,praga
+74,,0.73,2.0,saudável
+22,40.0,0.83,12.0,praga
+115,36.0,0.43,5.0,falta de nutriente
+49,52.0,0.78,10.0,praga
+115,46.0,0.79,0.0,saudável
+99,46.0,0.61,15.0,praga
+22,38.0,0.36,2.0,falta de nutriente
+54,51.0,0.78,1.0,saudável
+24,22.0,0.88,2.0,falta de água
+99,41.0,0.69,1.0,saudável
+47,49.0,0.47,2.0,falta de nutriente
+44,22.0,0.78,3.0,falta de água
+96,11.0,0.63,0.0,falta de água
+79,58.0,0.43,3.0,falta de nutriente
+11,51.0,0.46,1.0,falta de nutriente
+18,48.0,0.65,2.0,saudável
+13,49.0,0.35,5.0,falta de nutriente
+24,18.0,0.74,1.0,falta de água
+57,52.0,0.73,2.0,saudável
+55,63.0,0.71,3.0,saudável
+49,25.0,0.83,3.0,falta de água
+111,58.0,0.75,14.0,praga
+72,,0.76,19.0,praga
+89,54.0,0.77,2.0,saudável
+29,53.0,0.69,1.0,saudável
+34,42.0,0.35,2.0,falta de nutriente
+37,16.0,0.9,5.0,falta de água
+43,43.0,0.7,12.0,praga
+90,22.0,0.85,0.0,falta de água
+14,46.0,0.62,2.0,saudável
+18,11.0,0.76,1.0,falta de água
+81,16.0,0.71,2.0,falta de água
+25,49.0,0.76,13.0,praga
+115,43.0,0.79,1.0,saudável
+13,58.0,0.78,0.0,saudável
+81,70.0,0.49,2.0,falta de nutriente
+54,40.0,0.67,3.0,saudável
+93,54.0,0.78,4.0,saudável
+110,44.0,0.83,14.0,praga
+52,,0.78,4.0,falta de água
+78,19.0,0.84,0.0,falta de água
+96,47.0,0.69,7.0,praga
+61,61.0,0.32,0.0,falta de nutriente
+64,51.0,0.71,28.0,praga
+51,19.0,0.81,2.0,falta de água
+88,24.0,0.72,1.0,falta de água
+117,63.0,0.67,5.0,saudável
+38,56.0,0.8,1.0,saudável
+40,29.0,0.7,5.0,falta de água
+88,50.0,0.69,0.0,saudável
+51,46.0,0.65,0.0,saudável
+35,58.0,0.42,2.0,falta de nutriente
+17,22.0,0.75,0.0,falta de água
+47,51.0,0.81,0.0,saudável
+65,43.0,0.72,1.0,saudável
+41,27.0,0.76,1.0,falta de água
+89,57.0,0.82,1.0,saudável
+58,10.0,0.68,1.0,falta de água
+46,41.0,0.87,2.0,saudável
+33,55.0,0.75,15.0,praga
+54,44.0,0.73,3.0,saudável
+77,65.0,0.78,2.0,saudável
+76,59.0,0.76,0.0,saudável
+81,17.0,0.72,1.0,falta de água
+52,41.0,0.75,17.0,praga
+35,70.0,0.8,3.0,saudável
+120,51.0,0.86,0.0,saudável
+95,,0.83,3.0,saudável
+109,34.0,0.4,0.0,falta de nutriente
+83,53.0,0.8,2.0,saudável
+99,59.0,0.75,12.0,praga
+116,32.0,0.68,3.0,saudável
+44,13.0,0.73,3.0,falta de água
+106,64.0,0.46,2.0,falta de nutriente
+74,25.0,0.79,1.0,falta de água
+115,51.0,0.58,3.0,saudável
+114,49.0,0.26,1.0,falta de nutriente
+112,14.0,0.78,2.0,falta de água
+112,46.0,0.77,13.0,praga
+110,44.0,0.77,1.0,saudável
+84,11.0,0.77,1.0,falta de água
+119,9.0,0.65,3.0,falta de água
+111,53.0,0.84,14.0,praga
+116,40.0,0.8,0.0,saudável
+67,46.0,0.47,0.0,falta de nutriente
+49,22.0,0.76,4.0,falta de água
+28,63.0,0.72,15.0,praga
+24,23.0,0.8,2.0,falta de água
+84,52.0,0.7,2.0,saudável
+113,53.0,0.42,3.0,falta de nutriente
+82,39.0,0.61,1.0,saudável
+44,53.0,0.68,0.0,saudável
+30,35.0,0.29,3.0,falta de nutriente
+106,48.0,0.4,2.0,falta de nutriente
+14,40.0,0.41,4.0,falta de nutriente
+120,45.0,0.7,2.0,saudável
+29,53.0,0.39,3.0,falta de nutriente
+78,54.0,0.32,1.0,falta de nutriente
+103,63.0,0.76,3.0,saudável
+41,54.0,0.37,1.0,falta de nutriente
+17,47.0,0.75,17.0,praga
+83,58.0,0.78,4.0,saudável
+109,37.0,0.65,2.0,saudável
+103,23.0,0.7,2.0,falta de água
+57,32.0,0.71,14.0,praga
+28,8.0,0.77,5.0,falta de água
+31,57.0,0.7,14.0,praga
+107,47.0,0.62,17.0,praga
+68,48.0,0.48,0.0,falta de nutriente
+89,38.0,0.38,2.0,falta de nutriente
+99,53.0,0.83,1.0,saudável
+112,57.0,0.7,2.0,saudável
+41,47.0,0.41,1.0,falta de nutriente
+48,56.0,0.67,2.0,saudável
+76,58.0,0.71,0.0,saudável
+111,45.0,0.75,2.0,saudável
+102,60.0,0.79,3.0,saudável
+30,30.0,0.86,1.0,falta de água
+108,53.0,0.73,8.0,praga
+90,59.0,0.86,1.0,saudável
+101,55.0,0.56,1.0,falta de nutriente
+113,45.0,0.72,1.0,saudável
+15,46.0,0.54,1.0,falta de nutriente
+71,54.0,0.73,18.0,praga
+13,18.0,0.85,1.0,falta de água
+26,54.0,0.73,2.0,saudável
+46,48.0,0.86,20.0,praga
+116,52.0,0.67,2.0,saudável
+82,41.0,0.87,19.0,praga
+75,62.0,0.71,18.0,praga
+19,65.0,0.68,13.0,praga
+40,67.0,0.71,17.0,praga
+11,11.0,0.7,0.0,falta de água
+112,8.0,0.63,3.0,falta de água
+55,15.0,0.68,3.0,falta de água
+101,48.0,0.58,1.0,saudável
+15,56.0,0.83,17.0,praga
+114,64.0,0.78,3.0,saudável
+69,30.0,0.7,1.0,saudável
+81,55.0,0.69,16.0,praga
+90,54.0,0.84,11.0,praga
+34,54.0,0.67,6.0,saudável
+63,58.0,0.81,15.0,praga
+76,44.0,0.41,2.0,falta de nutriente
+97,60.0,0.49,5.0,falta de nutriente
+66,24.0,0.74,1.0,falta de água
+75,50.0,0.79,1.0,saudável
+66,52.0,0.73,1.0,saudável
+45,48.0,0.82,3.0,saudável
+11,53.0,0.7,1.0,saudável
+99,57.0,0.87,3.0,saudável
+38,40.0,0.8,4.0,saudável
+53,49.0,0.73,4.0,saudável
+39,48.0,0.82,4.0,saudável
+87,51.0,0.39,2.0,falta de nutriente
+19,23.0,0.72,0.0,falta de água
+61,16.0,0.67,1.0,falta de água
+52,56.0,0.33,5.0,falta de nutriente
+76,62.0,0.45,2.0,falta de nutriente
+59,46.0,0.73,3.0,saudável
+33,24.0,0.73,0.0,falta de água
+86,46.0,0.9,17.0,praga
+97,54.0,0.74,2.0,saudável
+67,23.0,0.75,1.0,falta de água
+88,62.0,0.45,3.0,falta de nutriente
+60,47.0,0.84,3.0,saudável
+70,58.0,0.36,0.0,falta de nutriente
+26,45.0,0.47,3.0,falta de nutriente
+75,47.0,0.45,2.0,falta de nutriente
+36,18.0,0.74,0.0,falta de água
+106,37.0,0.23,1.0,falta de nutriente
+45,44.0,0.44,1.0,falta de nutriente
+29,59.0,0.67,4.0,saudável
+26,46.0,0.82,3.0,saudável
+11,40.0,0.84,18.0,praga
+38,39.0,0.79,2.0,saudável
+36,52.0,0.83,3.0,saudável
+54,47.0,0.76,3.0,saudável
+12,52.0,0.59,4.0,saudável
+35,12.0,0.67,5.0,falta de água
+107,13.0,0.78,1.0,falta de água
+38,45.0,0.58,1.0,saudável
+110,58.0,0.75,2.0,saudável
+96,60.0,0.77,11.0,praga
+18,58.0,0.77,3.0,saudável
+50,34.0,0.67,22.0,praga
+13,59.0,0.72,2.0,saudável
+52,14.0,0.72,2.0,falta de água
+54,44.0,0.4,3.0,falta de nutriente
+96,22.0,0.73,4.0,falta de água
+49,55.0,0.35,1.0,falta de nutriente
+95,48.0,0.91,1.0,saudável
+67,53.0,0.77,11.0,praga
+89,21.0,0.73,3.0,falta de água
+46,53.0,0.71,25.0,praga
+74,50.0,0.8,17.0,praga
+13,,0.43,3.0,falta de nutriente
+17,69.0,0.41,2.0,falta de nutriente
+91,42.0,0.64,16.0,praga
+105,62.0,0.39,2.0,falta de nutriente
+18,29.0,0.84,3.0,falta de água
+79,19.0,0.76,3.0,falta de água
+22,20.0,0.76,1.0,falta de água
+114,19.0,0.83,0.0,falta de água
+17,28.0,0.72,0.0,falta de água
+30,43.0,0.78,2.0,saudável
+101,49.0,0.62,3.0,saudável
+22,49.0,0.74,3.0,saudável
+28,44.0,0.74,2.0,saudável
+110,21.0,0.81,1.0,falta de água
+18,58.0,0.71,7.0,praga
+45,73.0,0.89,2.0,saudável
+107,45.0,0.5,2.0,falta de nutriente
+116,45.0,0.82,4.0,saudável
+24,69.0,0.46,4.0,falta de nutriente
+93,40.0,0.81,2.0,saudável
+114,,0.8,0.0,falta de água
+34,5.0,0.7,3.0,falta de água
+67,50.0,0.31,3.0,falta de nutriente
+79,39.0,0.73,2.0,saudável
+48,20.0,0.8,5.0,falta de água
+47,70.0,0.71,13.0,praga
+50,1.0,0.77,3.0,falta de água
+101,66.0,0.75,1.0,saudável
+12,46.0,0.79,11.0,praga
+81,53.0,0.76,3.0,saudável
+68,58.0,0.78,4.0,saudável
+90,58.0,0.8,0.0,saudável
+90,50.0,0.42,5.0,falta de nutriente
+41,53.0,0.28,3.0,falta de nutriente
+60,62.0,0.73,11.0,praga
+12,55.0,0.39,1.0,falta de nutriente
+62,36.0,0.69,11.0,praga
+55,47.0,0.79,15.0,praga
+100,15.0,0.68,1.0,falta de água
+89,23.0,0.73,4.0,falta de água
+51,59.0,0.74,19.0,praga
+111,19.0,0.79,0.0,falta de água
+65,45.0,0.78,3.0,saudável
+44,49.0,0.79,12.0,praga
+80,70.0,0.76,2.0,saudável
+60,,0.65,2.0,falta de água
+116,51.0,0.71,11.0,praga
+107,55.0,0.4,3.0,falta de nutriente
+11,10.0,0.77,2.0,falta de água
+37,57.0,0.69,1.0,saudável
+54,62.0,0.7,1.0,saudável
+85,11.0,0.74,4.0,falta de água
+77,60.0,0.47,0.0,falta de nutriente
+108,27.0,0.73,2.0,falta de água
+27,45.0,0.53,1.0,falta de nutriente
+79,57.0,0.66,13.0,praga
+111,18.0,0.65,4.0,falta de água
+22,54.0,0.4,2.0,falta de nutriente
+84,61.0,0.52,3.0,falta de nutriente
+82,26.0,0.85,1.0,falta de água
+14,38.0,0.65,5.0,saudável
+14,57.0,0.37,1.0,falta de nutriente
+16,43.0,0.52,6.0,falta de nutriente
+41,50.0,0.66,15.0,praga
+86,70.0,0.77,1.0,saudável
+108,,0.9,2.0,falta de água
+85,55.0,0.81,2.0,saudável
+89,57.0,0.76,0.0,saudável
+54,55.0,0.72,4.0,saudável
+33,47.0,0.66,1.0,saudável
+71,54.0,0.65,17.0,praga
+86,44.0,0.52,1.0,falta de nutriente
+105,66.0,0.81,3.0,saudável
+73,54.0,0.4,4.0,falta de nutriente
+117,64.0,0.86,1.0,saudável
+99,50.0,0.68,3.0,saudável
+114,60.0,0.41,2.0,falta de nutriente
+84,15.0,0.75,2.0,falta de água
+36,42.0,0.44,5.0,falta de nutriente
+101,66.0,0.85,5.0,saudável
+80,77.0,0.79,5.0,saudável
+90,62.0,0.75,2.0,saudável
+41,40.0,0.47,0.0,falta de nutriente
+19,45.0,0.43,0.0,falta de nutriente
+117,32.0,0.91,13.0,praga
+62,45.0,0.75,20.0,praga
+76,68.0,0.66,3.0,saudável
+16,62.0,0.5,1.0,falta de nutriente
+106,44.0,0.72,16.0,praga
+41,41.0,0.76,2.0,saudável
+11,46.0,0.7,4.0,saudável
+41,62.0,0.72,2.0,saudável
+27,57.0,0.35,1.0,falta de nutriente
+61,66.0,0.44,0.0,falta de nutriente
+83,46.0,0.66,2.0,saudável
+46,53.0,0.71,14.0,praga
+29,46.0,0.82,2.0,saudável
+35,50.0,0.42,3.0,falta de nutriente
+27,49.0,0.71,4.0,saudável
+105,50.0,0.4,3.0,falta de nutriente
+67,58.0,0.88,0.0,saudável
+16,3.0,0.84,4.0,falta de água
+56,51.0,0.69,2.0,saudável
+61,,0.68,0.0,falta de água
+89,63.0,0.76,9.0,praga
+81,68.0,0.69,1.0,saudável
+90,70.0,0.72,11.0,praga
+31,60.0,0.77,3.0,saudável
+11,52.0,0.64,3.0,saudável
+60,44.0,0.77,4.0,saudável
+46,43.0,0.78,2.0,saudável
+47,52.0,0.73,2.0,saudável
+110,41.0,0.81,16.0,praga
+105,59.0,0.71,0.0,saudável
+96,14.0,0.73,0.0,falta de água
+15,17.0,0.62,3.0,falta de água
+32,27.0,0.54,2.0,falta de água
+16,60.0,0.67,3.0,saudável
+40,63.0,0.74,2.0,saudável
+62,54.0,0.75,3.0,saudável
+42,20.0,0.73,1.0,falta de água
+88,55.0,0.73,18.0,praga
+19,48.0,0.74,4.0,saudável
+106,54.0,0.75,4.0,saudável
+23,54.0,0.3,1.0,falta de nutriente
+66,47.0,0.64,3.0,saudável
+76,20.0,0.79,1.0,falta de água
+117,52.0,0.65,18.0,praga
+12,56.0,0.85,2.0,saudável
+84,53.0,0.67,2.0,saudável
+105,52.0,0.72,0.0,saudável
+115,26.0,0.81,3.0,falta de água
+96,74.0,0.71,9.0,praga
+104,59.0,0.48,2.0,falta de nutriente
+11,56.0,0.73,2.0,saudável
+109,68.0,0.81,0.0,saudável
+46,25.0,0.74,3.0,falta de água
+13,22.0,0.73,5.0,falta de água
+10,58.0,0.74,0.0,saudável
+107,12.0,0.83,1.0,falta de água
+53,55.0,0.41,1.0,falta de nutriente
+82,40.0,0.76,1.0,saudável
+69,39.0,0.51,3.0,falta de nutriente
+25,65.0,0.74,4.0,saudável
+112,51.0,0.8,4.0,saudável
+19,8.0,0.69,0.0,falta de água
+15,52.0,0.47,2.0,falta de nutriente
+23,22.0,0.75,1.0,falta de água
+58,23.0,0.74,4.0,falta de água
+64,57.0,0.68,4.0,saudável
+95,14.0,0.8,1.0,falta de água
+17,24.0,0.71,0.0,falta de água
+119,40.0,0.79,3.0,saudável
+56,53.0,0.41,2.0,falta de nutriente
+109,53.0,0.84,3.0,saudável
+28,51.0,0.73,3.0,saudável
+50,54.0,0.68,2.0,saudável
+14,12.0,0.82,1.0,falta de água
+61,43.0,0.65,13.0,praga
+22,,0.49,3.0,falta de nutriente
+58,56.0,0.72,1.0,saudável
+19,,0.82,2.0,saudável
+59,37.0,0.78,1.0,saudável
+109,64.0,0.76,1.0,saudável
+12,51.0,0.27,0.0,falta de nutriente
+83,25.0,0.75,3.0,falta de água
+70,58.0,0.65,5.0,saudável
+80,20.0,0.66,0.0,falta de água
+24,57.0,0.64,4.0,saudável
+118,48.0,0.74,18.0,praga
+89,50.0,0.26,3.0,falta de nutriente
+72,60.0,0.45,1.0,falta de nutriente
+27,49.0,0.76,16.0,praga
+113,23.0,0.75,1.0,falta de água
+34,23.0,0.86,6.0,falta de água
+82,54.0,0.53,2.0,falta de nutriente
+30,14.0,0.68,0.0,falta de água
+59,58.0,0.71,7.0,praga
+12,70.0,0.71,4.0,saudável
+87,39.0,0.74,0.0,saudável
+102,68.0,0.64,4.0,saudável
+57,59.0,0.82,9.0,praga
+100,52.0,0.65,4.0,saudável
+31,40.0,0.78,11.0,praga
+15,53.0,0.8,3.0,saudável
+16,58.0,0.79,11.0,praga
+13,52.0,0.75,4.0,saudável
+112,48.0,0.75,4.0,saudável
+70,47.0,0.44,3.0,falta de nutriente
+50,45.0,0.8,1.0,saudável
+37,58.0,0.65,1.0,saudável
+102,57.0,0.78,1.0,saudável
+60,61.0,0.67,2.0,saudável
+58,45.0,0.8,15.0,praga
+39,19.0,0.8,1.0,falta de água
+17,74.0,0.44,3.0,falta de nutriente
+74,53.0,0.75,4.0,saudável
+71,62.0,0.73,2.0,saudável
+100,40.0,0.72,8.0,praga
+19,73.0,0.79,3.0,praga
+107,10.0,0.78,2.0,falta de água
+90,17.0,0.78,3.0,falta de água
+90,55.0,0.83,2.0,saudável
+53,38.0,0.78,3.0,saudável
+61,16.0,0.64,2.0,falta de água
+98,52.0,0.71,0.0,saudável
+51,60.0,0.75,2.0,saudável
+21,45.0,0.3,3.0,falta de nutriente
+46,25.0,0.66,1.0,saudável
+12,51.0,0.82,9.0,praga
+28,49.0,0.72,0.0,saudável
+23,59.0,0.41,2.0,falta de nutriente
+94,44.0,0.8,2.0,saudável
+114,49.0,0.37,0.0,falta de nutriente
+48,49.0,0.79,1.0,saudável
+40,45.0,0.83,0.0,saudável
+96,14.0,0.76,2.0,falta de água
+75,,0.79,17.0,praga
+49,15.0,0.66,0.0,falta de água
+53,46.0,0.66,1.0,saudável
+117,49.0,0.77,2.0,saudável
+33,66.0,0.62,4.0,saudável
+64,50.0,0.7,4.0,saudável
+27,46.0,0.74,2.0,saudável
+83,53.0,0.79,12.0,praga
+75,59.0,0.84,3.0,saudável
+36,52.0,0.81,3.0,saudável
+61,56.0,0.66,4.0,saudável
+19,58.0,0.72,0.0,saudável
+116,33.0,0.77,3.0,falta de água
+103,54.0,0.72,3.0,saudável
+102,40.0,0.77,3.0,saudável
+45,51.0,0.36,0.0,falta de nutriente
+101,46.0,0.68,14.0,praga
+40,59.0,0.93,3.0,saudável
+17,64.0,0.71,3.0,saudável
+28,49.0,0.36,3.0,falta de nutriente
+60,59.0,0.82,0.0,saudável
+67,55.0,0.74,1.0,saudável
+10,50.0,0.84,3.0,saudável
+111,65.0,0.93,14.0,praga
+104,48.0,0.36,0.0,falta de nutriente
+55,13.0,0.96,1.0,falta de água
+38,44.0,0.72,2.0,saudável
+77,62.0,0.58,17.0,praga
+57,45.0,0.77,2.0,saudável
+81,45.0,0.79,1.0,saudável
+36,62.0,0.36,3.0,falta de nutriente
+39,55.0,0.41,0.0,falta de nutriente
+19,51.0,0.68,4.0,saudável
+77,23.0,0.63,1.0,falta de água
+116,54.0,0.75,3.0,saudável
+109,42.0,0.7,21.0,praga
+72,54.0,0.87,6.0,saudável
+24,53.0,0.82,4.0,saudável
+61,24.0,0.73,4.0,falta de água
+58,54.0,0.73,14.0,praga
+96,14.0,0.84,2.0,falta de água
+40,5.0,0.8,2.0,falta de água
+64,43.0,0.64,0.0,saudável
+64,58.0,0.76,3.0,saudável
+104,51.0,0.47,4.0,falta de nutriente
+115,60.0,0.76,1.0,saudável
+99,67.0,0.81,18.0,praga
+44,66.0,0.71,11.0,praga
+12,23.0,0.62,3.0,falta de água
+77,53.0,0.82,3.0,saudável
+64,63.0,0.67,11.0,praga
+113,47.0,0.4,1.0,falta de nutriente
+14,54.0,0.51,1.0,falta de nutriente
+80,50.0,0.65,3.0,saudável
+52,21.0,0.73,2.0,falta de água
+67,45.0,0.4,1.0,falta de nutriente
+51,56.0,0.7,3.0,saudável
+18,38.0,0.67,2.0,saudável
+98,35.0,0.66,4.0,saudável
