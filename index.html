@@ -1012,7 +1012,7 @@ function home() {
     <p class="lead">Aprenda programando, sem instalar nada: o código roda ${PY_LOCAL ? "no próprio navegador ou " : ""}no Google Colaboratory, e os exercícios de código e de múltipla escolha são corrigidos automaticamente. Começa em "o que é uma variável" e chega a redes neurais, Transformers, RAG e agentes. Ganhe XP a cada aula, pergunta e exercício. ⭐</p>
     ${(() => { const t = itensRevisaoIndex().length, n = pendentesHoje().length; return t ? `<a class="rvcard" href="#revisao">🔁 <b>Revisão do dia:</b> ${n ? n + (n > 1 ? " perguntas esperando" : " pergunta esperando") + " (uns " + Math.max(2, Math.round(Math.min(n, 10) * 0.6)) + " min)" : "tudo em dia ✓"}</a>` : ""; })()}
     <p class="pessoal">📌 Curso pessoal de autoestudo: sem inscrição, sem professor e sem certificado oficial. Material produzido com ajuda de IA e revisado. <a href="#m00-a2">Entenda como funciona</a>.</p>
-    <div class="stats"><div><b>${PLAN.length}</b><span>módulos</span></div><div><b>${tot.l}</b><span>aulas curtas</span></div><div><b>${tot.ex}</b><span>exercícios com correção</span></div></div>
+    <div class="stats"><div><b>${PLAN.length}</b><span>módulos</span></div><div><b>${tot.l}</b><span>aulas curtas</span></div><div><b>${tot.ex}</b><span>exercícios práticos</span></div></div>
     <a href="#${next.id}"><button class="pri">${tot.d ? "Continuar de onde parei" : "Começar agora"} →</button></a><br><a class="nbbtn" style="margin:12px 0 0;display:inline-block" href="${REPO_URL}" target="_blank" rel="noopener">📓 Notebooks e dados no GitHub ↗</a></div>
     <div class="map">${svg}</div></section>
     <h2>Módulos</h2><div class="cards">${PLAN.map(p => { const m = INDEX.find(x => x.num === p[0]);
